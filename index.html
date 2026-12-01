@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="midnight">
+<html lang="ko" data-theme="material" data-scheme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -22,42 +22,36 @@
   --radius: 18px;
 }
 /* ───── 테마: 색은 여기서만 바꾸면 돼요 ───── */
-[data-theme="midnight"]{
-  --bg:#0b0e14; --surface:#131824; --surface2:#1a2132; --line:#232b3d;
-  --text:#eef1f7; --muted:#8b95ab; --accent:#7c9cff; --onaccent:#0b0e14;
-  --s0:#34d3a0; --s1:#e8cb52; --s2:#f59a3d; --s3:#f2564f; --s4:#e8217a;
-  --shadow:0 10px 30px rgba(0,0,0,.35);
-}
 [data-theme="material"]{
   --bg:#F9F9FF; --surface:#F0F3FA; --surface2:#E4E9F4; --line:#D9DFEB;
   --text:#1A1C20; --muted:#5F6672; --accent:#0B57D0; --onaccent:#FFFFFF;
-  --s0:#1B8A5A; --s1:#A97A00; --s2:#C75F00; --s3:#BA1A1A; --s4:#9C0A5B;
+  --s0:#1B8A5A; --s1:#A97A00; --s2:#C75F00; --s3:#BA1A1A; --s4:#9C0A5B; --sx:#0e7490;
   --shadow:0 1px 3px rgba(30,50,90,.14),0 4px 12px rgba(30,50,90,.06);
   --radius:28px;
 }
 [data-theme="glass"]{
   --bg:#0a0e1f; --surface:rgba(255,255,255,.07); --surface2:rgba(255,255,255,.11); --line:rgba(255,255,255,.16);
   --text:#f4f7ff; --muted:rgba(226,233,255,.62); --accent:#8fb2ff; --onaccent:#0a0e1f;
-  --s0:#34d3a0; --s1:#e8cb52; --s2:#f59a3d; --s3:#f2564f; --s4:#e8217a;
+  --s0:#34d3a0; --s1:#e8cb52; --s2:#f59a3d; --s3:#f2564f; --s4:#e8217a; --sx:#22d3ee;
   --shadow:0 14px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.22);
 }
 [data-theme="brutal"]{
   --bg:#f2ede0; --surface:#ffffff; --surface2:#ffe27a; --line:#111111;
   --text:#111111; --muted:#4a4a4a; --accent:#ff5b3a; --onaccent:#111111;
-  --s0:#00a870; --s1:#e0a800; --s2:#ff7a00; --s3:#e5001f; --s4:#c2007a;
+  --s0:#00a870; --s1:#e0a800; --s2:#ff7a00; --s3:#e5001f; --s4:#c2007a; --sx:#00a7c4;
   --shadow:6px 6px 0 #111;
   background-image:radial-gradient(rgba(0,0,0,.14) 1px,transparent 1px); background-size:16px 16px;
 }
 [data-theme="material"][data-scheme="dark"]{
   --bg:#111318; --surface:#1A1D23; --surface2:#272B33; --line:#343842;
   --text:#E2E2E9; --muted:#8F939E; --accent:#A8C7FA; --onaccent:#062E6F;
-  --s0:#34d3a0; --s1:#e8cb52; --s2:#f59a3d; --s3:#ff6b62; --s4:#ff4f9a;
+  --s0:#34d3a0; --s1:#e8cb52; --s2:#f59a3d; --s3:#ff6b62; --s4:#ff4f9a; --sx:#22d3ee;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.25);
 }
 [data-theme="glass"][data-scheme="light"]{
   --bg:#eef1fb; --surface:rgba(255,255,255,.55); --surface2:rgba(255,255,255,.72); --line:rgba(20,30,70,.12);
   --text:#141a33; --muted:rgba(20,30,70,.56); --accent:#4a63e0; --onaccent:#ffffff;
-  --s0:#0f9d74; --s1:#b58a0c; --s2:#d4690f; --s3:#d63a34; --s4:#a8114f;
+  --s0:#0f9d74; --s1:#b58a0c; --s2:#d4690f; --s3:#d63a34; --s4:#a8114f; --sx:#0e7490;
   --shadow:0 14px 40px rgba(40,50,110,.14), inset 0 1px 0 rgba(255,255,255,.9);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -83,12 +77,45 @@ button{cursor:pointer}
 .hbtns{display:flex;gap:6px}
 .gear{width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--text)}
 .gear:active{transform:scale(.94)}
+.bb{margin:10px 0 2px}
+.bbw{display:block;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:9px 12px 10px;text-align:left;color:var(--text)}
+.bbt{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.bbt b{font-size:13px;color:var(--c,var(--text))}
+.bbtrack{position:relative;height:84px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--s3) 26%,var(--surface2));--al:5px;--ar:5px}
+.bbbull{position:absolute;left:0;top:0;bottom:0;width:50%;background:linear-gradient(90deg,color-mix(in srgb,var(--s0) 55%,var(--surface2)),color-mix(in srgb,var(--s0) 80%,var(--surface2)));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bbline{position:absolute;top:0;bottom:0;left:50%;width:0;transition:left 1.4s cubic-bezier(.2,.8,.2,1)}
+.bbline i{position:absolute;left:-1px;top:6px;bottom:6px;width:2px;border-radius:2px;background:#fff;opacity:.55}
+.wp{font-style:normal;font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 4px;margin-left:2px;white-space:nowrap}
+.bbline em{position:absolute;left:-13px;top:8px;width:26px;height:26px;font-style:normal;font-size:20px;line-height:26px;text-align:center;opacity:0;animation:bbboom .9s ease-out infinite}
+.an{position:absolute;bottom:2px;height:76px;width:106px;overflow:visible}
+.an.bull{right:-3px;transform-origin:90% 80%;animation:bbhitl .9s cubic-bezier(.5,0,.3,1) infinite}
+.an.bear{left:-3px;transform-origin:10% 80%;animation:bbhitr .9s cubic-bezier(.5,0,.3,1) infinite}
+.an .tail{transform-box:fill-box;transform-origin:20% 30%;animation:bbtail .7s ease-in-out infinite alternate}.an .head{transform-box:fill-box;transform-origin:50% 80%;animation:bbhead .9s ease-in-out infinite}.an .lgB,.an .lgB2,.an .lgF,.an .lgF2{animation:bbleg .45s ease-in-out infinite alternate}.an .lgB2,.an .lgF{animation-delay:.22s}
+.an.bear .head{animation-name:bbheadr}@keyframes bbheadr{0%,100%{transform:rotate(0)}45%{transform:rotate(5deg)}55%{transform:rotate(3deg)}}
+@keyframes bbtail{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}@keyframes bbhead{0%,100%{transform:rotate(0)}45%{transform:rotate(-5deg)}55%{transform:rotate(-3deg)}}
+@keyframes bbhitl{0%,100%{transform:translateX(-3px) rotate(0)}45%{transform:translateX(var(--al)) rotate(-4deg)}55%{transform:translateX(calc(var(--al) - 1px)) rotate(-2deg)}}
+@keyframes bbhitr{0%,100%{transform:translateX(3px) rotate(0)}45%{transform:translateX(calc(var(--ar) * -1)) rotate(4deg)}55%{transform:translateX(calc(var(--ar) * -1 + 1px)) rotate(2deg)}}
+@keyframes bbleg{from{transform:translateY(0)}to{transform:translateY(-1.6px)}}
+@keyframes bbboom{0%,38%{opacity:0;transform:scale(.4) rotate(0)}48%{opacity:1;transform:scale(1.25) rotate(8deg)}70%{opacity:.9;transform:scale(.95) rotate(-6deg)}100%{opacity:0;transform:scale(1.1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.an,.an g,.bbline em{animation:none!important}.bbline em{opacity:.8}}
+.bbl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:5px}
+.bbp{margin-top:8px;border-radius:14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);font-size:12px}
+.bbp h4{margin:0 0 6px;font-size:13px}
+.bbp .r{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:8px;padding:4px 0}
+.bbp .r small{color:var(--muted);font-size:11px}
+.bbp .bar{height:6px;border-radius:3px;background:var(--surface2);overflow:hidden}
+.bbp .bar i{display:block;height:100%;border-radius:3px;background:var(--s0)}
+.bbp .n{text-align:right;font-weight:700}
+.bbp p{margin:6px 0 0;font-size:11px;line-height:1.5;color:var(--muted)}
 .mapov{position:fixed;inset:0;z-index:55;background:var(--bg);display:none;flex-direction:column}
 .mapov.on{display:flex}
 .maph{display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 8px;flex:none}
 .maph b{font-size:15px}
 .maph span{flex:1;font-size:11.5px;color:var(--muted)}
 .maph button{border:0;background:var(--surface2);color:var(--text);font-size:13px;font-weight:600;border-radius:12px;height:34px;padding:0 14px}
+.mapt{display:flex;gap:6px;padding:0 14px 8px;flex:none;overflow-x:auto}
+.mapt button{border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;border-radius:99px;height:30px;padding:0 13px;white-space:nowrap}
+.mapt button.on{background:var(--accent);border-color:transparent;color:var(--onaccent)}
 .mapb{flex:1;min-height:0;padding:0 8px max(8px,env(safe-area-inset-bottom))}
 .mapb .tradingview-widget-container,.mapb .tradingview-widget-container__widget{width:100%;height:100%}
 .mapb .tradingview-widget-container{display:flex;flex-direction:column}
@@ -537,6 +564,8 @@ details.legend p{margin:10px 0 0}
 
   <div class="mkt" id="mkt"><div class="mbs mbs3 mk4" id="mktCards"></div><div class="fold" id="mktFold"><div class="foldin"><div class="mktp" id="mktPanel"></div></div></div></div>
 
+  <div class="bb" id="bb"></div>
+
   <div class="catbar" id="catbar"><div class="tabs" id="tabs"></div><div class="catact" id="catact"></div></div>
 
   <section class="tbl">
@@ -564,7 +593,8 @@ details.legend p{margin:10px 0 0}
 <div class="dlgv" id="dlgv"></div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"></div>
 <div class="mapov" id="mapov" role="dialog" aria-label="시장 지도">
-  <div class="maph"><b>시장 지도</b><span>S&amp;P 500 · 크기=시가총액 · 색=오늘 등락</span><button id="mapClose" type="button">닫기</button></div>
+  <div class="maph"><b>시장 지도</b><span>크기=시가총액 · 색=오늘 등락</span><button id="mapClose" type="button">닫기</button></div>
+  <div class="mapt" id="mapt"><button data-ms="SPX500" class="on" type="button">S&amp;P 500</button><button data-ms="NASDAQ100" type="button">나스닥 100</button><button data-ms="AllUSA" type="button">미국 전체</button></div>
   <div class="mapb" id="mapb"></div>
 </div>
 <div class="toast" id="toast"></div>
@@ -599,7 +629,6 @@ function cacheFresh(c){
   return age < CACHE_HOURS*3600000;
 }
 var THEMES = [
-  {id:"midnight", name:"미드나이트", d:"트레이딩 앱", pv:["#0b0e14","#131824","#7c9cff"]},
   {id:"material", name:"머티리얼 3", d:"구글 기본",   pv:["#F9F9FF","#E4E9F4","#0B57D0"]},
   {id:"glass",    name:"리퀴드 글래스", d:"유리 질감",   pv:["#0a0e1f","#4a5bd8","#ff5fa2"]},
   {id:"brutal",   name:"브루탈",     d:"굵은 테두리", pv:["#f2ede0","#ffe27a","#ff5b3a"]}
@@ -623,7 +652,7 @@ var METRICS = [
   {id:"since", name:"고점 이후", unit:"일", asc:true,  def:[30,90,180,365], on:true, risk:true, desc:""},
   {id:"ma",    name:"200일선",   unit:"%", asc:false, def:[0,-5,-10,-20],  on:true, risk:true, neg:true, desc:""},
   {id:"rsi",   name:"RSI",       unit:"",  asc:false, def:[50,40,30,20],   on:true, risk:true, desc:""},
-  {id:"fg",    name:"공포탐욕",  unit:"",  asc:false, def:[75,55,45,25],   on:true, risk:true, desc:"", names:["극탐욕","탐욕","중립","공포","극공포"], defCol:["var(--s0)","var(--s0)",null,"var(--s2)","var(--s3)"]},
+  {id:"fg",    name:"공포탐욕",  unit:"",  asc:false, def:[75,55,45,25],   on:true, risk:true, desc:"", names:["극탐욕","탐욕","중립","공포","극공포"], defCol:["var(--sx)","var(--s0)",null,"var(--s2)","var(--s3)"]},
   {id:"vix",   name:"VIX",       unit:"",  asc:true,  def:[15,20,30,40],   on:true, risk:true, desc:"", names:["안정","보통","경계","공포","극공포"], defCol:["var(--s0)",null,"var(--s1)","var(--s2)","var(--s3)"]},
   {id:"hy",    name:"하이일드",   unit:"%", asc:true,  def:[3.5,4.5,6,8],   on:true, risk:true, desc:"", names:["안정","보통","경계","공포","극공포"], defCol:["var(--s0)",null,"var(--s1)","var(--s2)","var(--s3)"]},
   {id:"move",  name:"MOVE",      unit:"",  asc:true,  def:[80,100,120,150],on:true, risk:true, desc:"", names:["안정","보통","경계","공포","극공포"], defCol:["var(--s0)",null,"var(--s1)","var(--s2)","var(--s3)"]}
@@ -757,6 +786,17 @@ function viaRoutes(url, parse){
   }
   return next();
 }
+function fetchVol(){
+  var u="https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=3mo&interval=1d";
+  return viaRoutes(u,function(j){
+    var res=j&&j.chart&&j.chart.result&&j.chart.result[0]; if(!res||!res.timestamp) throw NotFound();
+    var q=res.indicators.quote[0], c=q.close, v=q.volume, rows=[];
+    for(var i=0;i<c.length;i++) if(c[i]!=null&&v[i]!=null) rows.push([c[i],v[i]]);
+    rows=rows.slice(-21); if(rows.length<15) throw NotFound();
+    var up=0,dn=0; for(var k=1;k<rows.length;k++){ if(rows[k][0]>=rows[k-1][0]) up+=rows[k][1]; else dn+=rows[k][1]; }
+    var pct=100*up/(up+dn||1); return {up:pct, sc:bbClamp(50+(pct-50)*3)};
+  });
+}
 function fetchLive(sym){ return viaRoutes(yahooUrl(sym), function(j){ return parseYahoo(j,sym); }); }
 // 시가총액: 야후가 막아 두는 경우가 많아서, 못 가져오면 조용히 "–"로 둬요.
 function fetchCap(sym){
@@ -801,7 +841,7 @@ function demoSeries(sym){
 function defMx(){
   var o={}; METRICS.forEach(function(m){ o[m.id]={on:m.on, colors:[null,null,null,null,null], cuts:m.def.slice()}; }); return o;
 }
-var S = { edit:true, booting:false, year:DEFAULT_YEAR, theme:"midnight", scheme:"auto", accent:null, custom:null,
+var S = { edit:true, booting:false, year:DEFAULT_YEAR, theme:"material", scheme:"auto", accent:null, custom:null,
           sort:{key:"prob",dir:1}, tickers:DEFAULT_TICKERS.slice(), mx:defMx(),
           useCats:false, catLayout:"h", cats:[], catOf:{}, tab:"_all", collapsed:{}, addCat:"_none",
           mode:null /* live | demo */ };
@@ -850,7 +890,7 @@ function pushCloud(){
 function applyCloud(cfg){
   S.useCats=false; S.cats=[]; S.catOf={};
   load(cfg);
-  if(!S.edit){ var vt=lsGet(VTHEME_STORE); if(vt&&THEMES.some(function(t){return t.id===vt;})) S.theme=vt; var vs=lsGet("mdd.vscheme"); if(vs) S.scheme=vs; }
+  if(!S.edit){ var vt=lsGet(VTHEME_STORE); if(vt==="midnight"){ vt="material"; lsSet(VTHEME_STORE,vt); if(!lsGet("mdd.vscheme")) lsSet("mdd.vscheme","dark"); } if(vt&&THEMES.some(function(t){return t.id===vt;})) S.theme=vt; var vs=lsGet("mdd.vscheme"); if(vs) S.scheme=vs; }
 }
 function pullCloud(quiet){
   if(!API_BASE) return Promise.resolve();
@@ -892,6 +932,7 @@ function load(o0){
     if(o.year) S.year=o.year;
     if(o.theme && THEMES.some(function(t){return t.id===o.theme;})) S.theme=o.theme;
     if(o.scheme==="light"||o.scheme==="dark"||o.scheme==="auto") S.scheme=o.scheme;
+    if(o.theme==="midnight"){ S.theme="material"; S.scheme="dark"; }   /* 없어진 미드나이트는 머티리얼 다크로 */
     if(o.sort&&o.sort.key) S.sort=o.sort;
     if(o.tickers&&o.tickers.length) S.tickers=o.tickers;
     if(o.mx){
@@ -1263,7 +1304,7 @@ function lum(hex){
   var c=[0,2,4].map(function(k){ var v=parseInt(h.substr(k,2),16)/255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); });
   return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];
 }
-var THEME_VARS=["--bg","--surface","--surface2","--line","--text","--muted","--s0","--s1","--s2","--s3","--s4"];
+var THEME_VARS=["--sx","--bg","--surface","--surface2","--line","--text","--muted","--s0","--s1","--s2","--s3","--s4"];
 var DUAL={material:"light",glass:"dark"};   // 라이트·다크를 고를 수 있는 테마 (값 = 기본 모드)
 var darkMQ=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
 function schemeOf(){
@@ -1408,6 +1449,7 @@ function mktDemo(){
     h[n-1]=v; h[n-2]=prev; return {v:v,prev:prev,hist:h,ts:ts};
   }
   mkt.fg=mk(50,22,38,35); mkt.vix=mk(19,5,21.4,20.6); mkt.hy=mk(4.2,1.1,3.14,3.2); mkt.move=mk(100,14,96.2,98.1);
+  mkt.vol={up:57,sc:71};
   mkt.idx={gspc:demoSeries("^GSPC"),ixic:demoSeries("^NDX"),sox:demoSeries("^SOX")};
 }
 function mktFromSeries(s){
@@ -1491,6 +1533,7 @@ function loadMkt(force){
   loadSeries("^GSPC",force).then(function(x){ mkt.idx=mkt.idx||{}; mkt.idx.gspc=x; mktRender(); }).catch(function(){});
   loadSeries("^NDX",force).then(function(x){ mkt.idx=mkt.idx||{}; mkt.idx.ixic=x; mktRender(); }).catch(function(){});
   loadSeries("^SOX",force).then(function(x){ mkt.idx=mkt.idx||{}; mkt.idx.sox=x; mktRender(); }).catch(function(){});
+  fetchVol().then(function(x){ mkt.vol=x; mktRender(); }).catch(function(){});
   jobs.forEach(function(jb){
     jb[1].then(function(r){ mkt[jb[0]]=r; if(jb[0]==="fg"||jb[0]==="hy"){ try{ localStorage.setItem("mdd.m."+jb[0],JSON.stringify(r)); }catch(e){} } mktRender(); })
       .catch(function(){ if(!mkt[jb[0]]&&(jb[0]==="fg"||jb[0]==="hy")){ try{ var c=localStorage.getItem("mdd.m."+jb[0]); if(c) mkt[jb[0]]=JSON.parse(c); }catch(e){} } mktRender(); });
@@ -1586,6 +1629,61 @@ function mktFwdHtml(m,r){
     '</tbody></table>'+fwdListHtml(res)+
     '<div class="fwdn">'+S.year+'년 이후 지금과 비슷한 값(범위 안)에 머문 구간을 한 번으로 세요(총 '+res.nd+'일). 평균은 시기별 평균의 평균이고, 시기가 적으면 숫자가 크게 흔들려요. 아직 기간이 지나지 않은 최근 시기는 해당 열에서 빠져요. 나스닥100은 나스닥 100 지수(NDX), 반도체는 필라델피아 반도체 지수(SOX)예요. 지수 가격 기준(배당 제외)이에요.'+(res.n===0?' 비슷한 값이었던 적이 없어요.':'')+'</div>';
 }
+/* ── 황소 vs 곰: 공포 지표들과 S&P 500 흐름을 0~100 점수로 합쳐요 (높을수록 황소) ── */
+var BB_W={fg:18,vix:16,hy:13,move:9,ma:16,dd:13,vol:15}, bbOpen=false, bbX=50, bbInit=false;
+function bbClamp(v){ return Math.max(0,Math.min(100,v)); }
+function bbRankScore(r){   /* 지금 값이 기준 시작 연도 이후 기록에서 얼마나 높은지 → 낮을수록 황소 */
+  var h=mktView(r).hist; if(h.length<30) return null;
+  var below=0; for(var i=0;i<h.length;i++){ if(h[i]<=r.v) below++; }
+  return bbClamp(100*(1-below/h.length));
+}
+function bbParts(){
+  var parts=[], r;
+  if((r=mkt.fg)) parts.push({k:"fg",name:"공포탐욕",sc:bbClamp(r.v),txt:r.v.toFixed(0)});
+  [["vix","VIX",1],["hy","하이일드",2],["move","MOVE",1]].forEach(function(m){
+    if((r=mkt[m[0]])){ var sc=bbRankScore(r); if(sc!=null) parts.push({k:m[0],name:m[1],sc:sc,txt:r.v.toFixed(m[2])}); }
+  });
+  var g=mkt.idx&&mkt.idx.gspc;
+  if(g&&g.c&&g.c.length>210){
+    var n=g.c.length, last=g.c[n-1], sum=0, mx=0, i;
+    for(i=n-200;i<n;i++) sum+=g.c[i];
+    for(i=n-252;i<n;i++) if(g.c[i]>mx) mx=g.c[i];
+    var gap=(last/(sum/200)-1)*100, dd=(last/mx-1)*100;
+    parts.push({k:"ma",name:"S&P 200일선",sc:bbClamp(50+gap*5),txt:(gap>=0?"+":"")+gap.toFixed(1)+"%"});
+    parts.push({k:"dd",name:"S&P 고점 대비",sc:bbClamp(100+dd*5),txt:dd.toFixed(1)+"%"});
+  }
+  if(mkt.vol){ parts.push({k:"vol",name:"거래량",sc:mkt.vol.sc,txt:"상승일 "+mkt.vol.up.toFixed(0)+"%"}); }
+  return parts;
+}
+function bbScore(){
+  var parts=bbParts(); if(parts.length<2) return null;
+  var w=0, t=0; parts.forEach(function(p){ w+=BB_W[p.k]; t+=BB_W[p.k]*p.sc; });
+  return {score:t/w,parts:parts};
+}
+function bbLabel(v){ return v>=80?["황소 압도","var(--s0)"]:v>=60?["황소 우세","var(--s0)"]:v>40?["팽팽해요","var(--text)"]:v>20?["곰 우세","var(--s3)"]:["곰 압도","var(--s3)"]; }
+function bbRender(){
+  var box=document.getElementById("bb"); if(!box) return;
+  var res=bbScore(), sc=res?res.score:50, lab=res?bbLabel(sc):["계산 중…","var(--muted)"], x=Math.max(24,Math.min(76,sc));
+  if(!box.firstChild){
+    box.innerHTML='<button class="bbw" id="bbBtn" type="button" aria-expanded="false"><div class="bbt"><span>황소 vs 곰</span><b id="bbLab"></b></div>'+
+      '<div class="bbtrack"><div class="bbbull" id="bbBull" style="width:50%"></div><div class="bbline" id="bbLine" style="left:50%"><svg class="an bull" viewBox="0 0 140 100" aria-hidden="true"><defs><linearGradient id="bgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf7d43"/><stop offset="1" stop-color="#8a4421"/></linearGradient><linearGradient id="bgH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a50"/><stop offset="1" stop-color="#a65a2d"/></linearGradient><linearGradient id="bgHorn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e6d6a8"/><stop offset="1" stop-color="#fffaf0"/></linearGradient></defs><g stroke="#2a1710" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><g class="tail"><path d="M18 46C6 44 2 56 8 68C10 72 15 70 14 66C11 58 13 52 21 51Z" fill="#7a3a1c"/><ellipse cx="9.5" cy="70" rx="4.2" ry="6.5" fill="#2e180d"/></g><g class="lgB"><path d="M44 62C44 76 46 84 48 91L61 91C61 83 60 75 64 64Z" fill="#7a3d1d"/><path d="M47 91h14v5h-14z" fill="#1f120b"/></g><g class="lgB2"><path d="M26 60C24 76 26 84 28 91L41 91C41 83 41 75 45 64Z" fill="#9a4f26"/><path d="M27 91h14v5h-14z" fill="#1f120b"/></g><g class="lgF"><path d="M72 62C72 76 74 84 76 91L89 91C89 83 88 75 92 64Z" fill="#7a3d1d"/><path d="M75 91h14v5h-14z" fill="#1f120b"/></g><g class="lgF2"><path d="M88 60C88 74 90 84 92 91L105 91C105 82 105 72 108 60Z" fill="#9a4f26"/><path d="M91 91h14v5h-14z" fill="#1f120b"/></g><path d="M16 54C12 36 24 26 42 26C58 26 70 17 88 19C106 21 113 33 111 49C109 66 94 71 76 71L40 71C26 71 18 65 16 54Z" fill="url(#bgB)"/><g stroke="none"><ellipse cx="84" cy="27" rx="17" ry="7" fill="#fff" opacity=".14"/><path d="M26 64C40 72 80 72 100 64C96 72 80 74 60 74C42 74 30 72 26 64Z" fill="#000" opacity=".16"/><path d="M60 44L67 56L53 56Z" fill="var(--s0)" stroke="#fff" stroke-width="1.4"/></g><g class="head"><path d="M99 30C113 22 130 28 134 42C138 55 130 67 118 69C108 71 100 62 98 50Z" fill="url(#bgH)"/><ellipse cx="126" cy="57" rx="11" ry="9" fill="#f2dcc2"/><ellipse cx="132" cy="53" rx="1.8" ry="2.4" fill="#2a1710" stroke="none"/><ellipse cx="124" cy="55" rx="1.6" ry="2.2" fill="#2a1710" stroke="none"/><path d="M125 65C125 73 134 73 133 65" fill="none" stroke="#f0c040" stroke-width="2.6"/><path d="M98 36C88 29 83 35 88 41C92 44 97 42 100 41Z" fill="#8a4421"/><path d="M101 31C98 18 104 9 115 9C109 14 109 21 110 31Z" fill="url(#bgHorn)"/><path d="M108 32C106 15 114 4 131 4C123 9 121 17 123 29Z" fill="url(#bgHorn)"/><path d="M108 41Q115 36 123 41Q115 47 108 41Z" fill="#fff" stroke-width="1.4"/><circle cx="116.5" cy="41.5" r="2.5" fill="#1a0f0a" stroke="none"/><path d="M105 34L125 41" fill="none" stroke-width="3.2"/></g><path class="band" d="M96 27C101 38 101 54 96 66" fill="none" stroke="var(--s0)" stroke-width="5.5"/></g></svg><svg class="an bear" viewBox="-6 0 146 100" aria-hidden="true"><defs><linearGradient id="beB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6360"/><stop offset="1" stop-color="#3c3331"/></linearGradient><linearGradient id="beH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c706c"/><stop offset="1" stop-color="#4a403d"/></linearGradient></defs><g stroke="#1b1514" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><g class="lgB"><path d="M96 60C96 76 98 86 100 92L116 92C118 84 118 72 116 62Z" fill="#3b3230"/><path d="M99 92h17v4h-17z" fill="#17110f"/></g><g class="lgB2"><path d="M110 60C110 76 112 86 114 92L130 92C132 84 132 72 128 62Z" fill="#4b413e"/><path d="M113 92h17v4h-17z" fill="#17110f"/></g><g class="lgF"><path d="M50 62C50 76 46 86 44 92L60 92C62 84 64 74 66 62Z" fill="#3b3230"/><path d="M43 92h18v4h-18z" fill="#17110f"/></g><g class="lgF2"><path d="M34 60C34 74 30 86 28 92L44 92C46 84 48 74 50 62Z" fill="#4b413e"/><path d="M27 92h18v4h-18z" fill="#17110f"/></g><g class="tail"><circle cx="132" cy="44" r="5.5" fill="#4b413e"/></g><path d="M130 56C134 38 124 26 104 23C86 21 72 14 54 19C38 24 30 36 32 52C34 67 48 72 66 72L104 72C120 72 128 66 130 56Z" fill="url(#beB)"/><g stroke="none"><ellipse cx="62" cy="25" rx="18" ry="7" fill="#fff" opacity=".12"/><path d="M40 66C54 74 96 74 118 66C112 74 96 76 76 76C58 76 44 74 40 66Z" fill="#000" opacity=".18"/><path d="M84 40L96 40L90 52Z" fill="var(--s3)" stroke="#fff" stroke-width="1.4"/></g><g class="head"><circle cx="31" cy="26" r="8" fill="#4b413e"/><circle cx="31" cy="26" r="3.8" fill="#b59580" stroke="none"/><circle cx="12" cy="30" r="7" fill="#4b413e"/><circle cx="12" cy="30" r="3.2" fill="#b59580" stroke="none"/><ellipse cx="22" cy="47" rx="21" ry="20" fill="url(#beH)"/><ellipse cx="10" cy="55" rx="12" ry="9.5" fill="#dcbc98"/><ellipse cx="3.6" cy="49.5" rx="4" ry="3" fill="#1b1514"/><path d="M5 58Q11 63 19 58" fill="none" stroke-width="2"/><path d="M8 59.5l2.2 4.6l2.2-4.2zM14 60l2.2 4.2l2.2-4.6z" fill="#fff" stroke-width="1"/><path d="M19 40Q25 34 32 40Q25 46 19 40Z" fill="#fff" stroke-width="1.4"/><circle cx="24.5" cy="40.5" r="2.5" fill="#1a0f0a" stroke="none"/><path d="M35 34L16 41" fill="none" stroke-width="3.2"/></g><path class="band" d="M40 25C35 38 35 54 40 66" fill="none" stroke="var(--s3)" stroke-width="5.5"/></g></svg><i></i><em>💥</em></div></div></button>'+
+      '<div class="fold" id="bbFold"><div class="foldin"><div class="bbp" id="bbPanel"></div></div></div>';
+    document.getElementById("bbBtn").onclick=function(){ bbOpen=!bbOpen; this.setAttribute("aria-expanded",bbOpen); document.getElementById("bbFold").classList.toggle("open",bbOpen); bbRender(); };
+  }
+  var tr=document.querySelector(".bbtrack"); if(tr){ tr.style.setProperty("--al",(3+7*sc/100).toFixed(1)+"px"); tr.style.setProperty("--ar",(3+7*(1-sc/100)).toFixed(1)+"px"); }
+  var lab_=document.getElementById("bbLab"); lab_.textContent=lab[0]+(res?" · "+sc.toFixed(0):""); lab_.style.setProperty("--c",lab[1]);
+  if(x!==bbX||!bbInit){
+    bbX=x; var go=function(){ document.getElementById("bbBull").style.width=x+"%"; document.getElementById("bbLine").style.left=x+"%"; };
+    if(!bbInit&&res){ bbInit=true; setTimeout(go,250); } else go();
+  }
+  var pn=document.getElementById("bbPanel");
+  if(res&&bbOpen){
+    var wt=0; res.parts.forEach(function(p){ wt+=BB_W[p.k]; });
+    pn.innerHTML='<h4>누가 이기고 있나요?</h4>'+res.parts.map(function(p){
+      return '<div class="r"><span>'+p.name+' <em class="wp">비중 '+(BB_W[p.k]/wt*100).toFixed(0)+'%</em><br><small>'+p.txt+'</small></span><div class="bar"><i style="width:'+p.sc.toFixed(0)+'%;background:'+(p.sc>=50?"var(--s0)":"var(--s3)")+'"></i></div><span class="n">'+p.sc.toFixed(0)+'</span></div>';
+    }).join("")+'<p>각 지표를 0(곰)~100(황소)점으로 바꿔 비중대로 가중 평균한 값이에요. 거래량은 SPY의 최근 20거래일 중 오른 날과 내린 날의 거래량 비율이고, 오른 날에 거래가 몰릴수록 황소예요. VIX·하이일드·MOVE는 기준 시작 연도 이후 기록에서 지금 값이 얼마나 높은지로, 공포탐욕은 지수 그대로, S&amp;P 500은 200일선과의 거리와 52주 고점 대비 하락으로 점수를 매겨요. 참고용 지표일 뿐 매매 신호는 아니에요.</p>';
+  }
+}
 function mktView(r){   /* 기준 시작 연도 1월 1일부터의 값만 */
   var t0=Date.UTC(S.year,0,1), k=0; while(k<r.ts.length-1 && r.ts[k]<t0) k++;
   return {v:r.v,prev:r.prev,hist:r.hist.slice(k),ts:r.ts.slice(k)};
@@ -1609,7 +1707,7 @@ function mktSpark(r,col){
 }
 function mktRender(){
   var c=document.getElementById("mktCards"); if(!c) return;
-  c.innerHTML=mktBoxes();
+  c.innerHTML=mktBoxes(); bbRender();
   var fo=document.getElementById("mktFold"), pn=document.getElementById("mktPanel");
   var m=MKT.filter(function(x){ return x.id===mktOpen; })[0], r=m&&mkt[m.id];
   if(m&&r){
@@ -1975,6 +2073,7 @@ function hex6(v){ v=(v||"").trim(); return /^#[0-9a-fA-F]{6}$/.test(v) ? v : "#8
 function curColor(varName){ return hex6(getComputedStyle(document.documentElement).getPropertyValue(varName)); }
 function hexOf(mid,i){
   var c=S.mx[mid].colors[i]; if(c) return hex6(c);
+  var dc=MET[mid].defCol&&MET[mid].defCol[i], dm=dc&&String(dc).match(/^var\((--\w+)\)$/); if(dm) return curColor(dm[1]);
   return MET[mid].risk ? curColor("--s"+i) : GEN_COLORS[i];
 }
 function themeTiles(){
@@ -2096,7 +2195,7 @@ window.addEventListener("popstate",function(){
   closeDlg(); if(n==="drop") rawCloseDrop(); else rawCloseSettings();
 });
 /* 시장 지도: TradingView 무료 히트맵 위젯을 앱 안에 열어요 (처음 열 때 불러오고, 테마가 바뀌면 다시 만들어요) */
-var mapTheme=null;
+var mapTheme=null, mapSrc="SPX500";
 function isDarkNow(){
   var sc=schemeOf(); if(sc) return sc==="dark";
   var m=(getComputedStyle(document.body).backgroundColor||"").match(/[\d.]+/g);
@@ -2105,8 +2204,8 @@ function isDarkNow(){
 }
 function buildMap(){
   var th=isDarkNow()?"dark":"light", box=document.getElementById("mapb");
-  if(mapTheme===th&&box.firstChild) return;
-  mapTheme=th; box.innerHTML="";
+  if(mapTheme===th+mapSrc&&box.firstChild) return;
+  mapTheme=th+mapSrc; box.innerHTML="";
   var wrap=document.createElement("div"); wrap.className="tradingview-widget-container";
   var inner=document.createElement("div"); inner.className="tradingview-widget-container__widget"; wrap.appendChild(inner);
   var cp=document.createElement("div"); cp.className="tradingview-widget-copyright";
@@ -2114,7 +2213,7 @@ function buildMap(){
   wrap.appendChild(cp);
   var sc=document.createElement("script"); sc.type="text/javascript"; sc.async=true;
   sc.src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js";
-  sc.text=JSON.stringify({exchanges:[],dataSource:"SPX500",grouping:"sector",blockSize:"market_cap_basic",blockColor:"change",locale:"kr",symbolUrl:"",colorTheme:th,hasTopBar:true,isDataSetEnabled:true,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false,width:"100%",height:"100%"});
+  sc.text=JSON.stringify({exchanges:[],dataSource:mapSrc,grouping:"sector",blockSize:"market_cap_basic",blockColor:"change",locale:"kr",symbolUrl:"",colorTheme:th,hasTopBar:true,isDataSetEnabled:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false,width:"100%",height:"100%"});
   wrap.appendChild(sc); box.appendChild(wrap);
 }
 function openMap(){ pushOv("map"); buildMap(); document.getElementById("mapov").classList.add("on"); }
@@ -2488,6 +2587,12 @@ function init(){
   document.getElementById("plusBtn").onclick=openDrop;
   document.getElementById("mapBtn").onclick=openMap;
   document.getElementById("mapClose").onclick=closeMap;
+  document.getElementById("mapt").addEventListener("click",function(e){
+    var b=e.target.closest("[data-ms]"); if(!b) return;
+    mapSrc=b.getAttribute("data-ms");
+    Array.prototype.forEach.call(this.querySelectorAll("button"),function(x){ x.classList.toggle("on",x===b); });
+    buildMap();
+  });
   document.getElementById("dropClose").onclick=closeDrop;
   document.getElementById("veil2").onclick=closeDrop;
   document.getElementById("drop").addEventListener("click",onDropClick);
