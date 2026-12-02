@@ -658,7 +658,8 @@ var METRICS = [
   {id:"fg",    name:"공포탐욕",  unit:"",  asc:false, def:[75,55,45,25],   on:true, risk:true, desc:"", names:["극탐욕","탐욕","중립","공포","극공포"], defCol:["var(--sx)","var(--s0)",null,"var(--s2)","var(--s3)"]},
   {id:"vix",   name:"VIX",       unit:"",  asc:true,  def:[15,20,30,40],   on:true, risk:true, desc:"", names:["안정","보통","경계","공포","극공포"], defCol:["var(--s0)",null,"var(--s1)","var(--s2)","var(--s3)"]},
   {id:"hy",    name:"하이일드",   unit:"%", asc:true,  def:[3.5,4.5,6,8],   on:true, risk:true, desc:"", names:["안정","보통","경계","공포","극공포"], defCol:["var(--s0)",null,"var(--s1)","var(--s2)","var(--s3)"]},
-  {id:"move",  name:"MOVE",      unit:"",  asc:true,  def:[80,100,120,150],on:true, risk:true, desc:"", names:["안정","보통","경계","공포","극공포"], defCol:["var(--s0)",null,"var(--s1)","var(--s2)","var(--s3)"]}
+  {id:"move",  name:"MOVE",      unit:"",  asc:true,  def:[80,100,120,150],on:true, risk:true, desc:"", names:["안정","보통","경계","공포","극공포"], defCol:["var(--s0)",null,"var(--s1)","var(--s2)","var(--s3)"]},
+  {id:"pc",    name:"풋/콜",     unit:"",  asc:true,  def:[0.7,0.85,1,1.2],on:true, risk:true, desc:"", names:["안정","보통","경계","공포","극공포"], defCol:["var(--s0)",null,"var(--s1)","var(--s2)","var(--s3)"]}
 ];
 var MET = {}; METRICS.forEach(function(m){ MET[m.id]=m; });
 var GEN_COLORS = ["#8b95ab","#6ea8fe","#4f8cff","#8b7bff","#c084fc"];   // 위험 지표가 아닌 지표의 기본 5단계 색
@@ -846,13 +847,13 @@ function defMx(){
 }
 var S = { edit:true, booting:false, year:DEFAULT_YEAR, theme:"material", scheme:"auto", accent:null, custom:null,
           sort:{key:"prob",dir:1}, tickers:DEFAULT_TICKERS.slice(), mx:defMx(),
-          bbOff:false, useCats:false, catLayout:"h", cats:[], catOf:{}, tab:"_all", collapsed:{}, addCat:"_none",
+          bbOff:false, mkOn:{fg:true,vix:true,hy:true,move:true,pc:false}, useCats:false, catLayout:"h", cats:[], catOf:{}, tab:"_all", collapsed:{}, addCat:"_none",
           mode:null /* live | demo */ };
 var store = {}, loading = {}, openSym = null, memo = {}, pend = {}, setM = "mdd";
 
 function save(){
   try{ localStorage.setItem("mdd.state", JSON.stringify({year:S.year,theme:S.theme,scheme:S.scheme,accent:S.accent,custom:S.custom,sort:S.sort,tickers:S.tickers,mx:S.mx,
-    bbOff:S.bbOff,useCats:S.useCats,catLayout:S.catLayout,cats:S.cats,catOf:S.catOf,tab:S.tab,collapsed:S.collapsed,addCat:S.addCat})); }catch(e){}
+    bbOff:S.bbOff,mkOn:S.mkOn,useCats:S.useCats,catLayout:S.catLayout,cats:S.cats,catOf:S.catOf,tab:S.tab,collapsed:S.collapsed,addCat:S.addCat})); }catch(e){}
   scheduleCloud();
 }
 
@@ -948,6 +949,7 @@ function load(o0){
       if(o.colors){ if(o.colors.mdd) S.mx.mdd.colors=o.colors.mdd; if(o.colors.prob) S.mx.prob.colors=o.colors.prob; }
     }
     if(typeof o.bbOff==="boolean") S.bbOff=o.bbOff;
+    if(o.mkOn&&typeof o.mkOn==="object"){ MKT.forEach(function(m){ if(typeof o.mkOn[m.id]==="boolean") S.mkOn[m.id]=o.mkOn[m.id]; }); }
     if(o.useCats) S.useCats=true;
     if(o.cats&&o.cats.length) S.cats=o.cats;
     if(o.catOf) S.catOf=o.catOf;
@@ -1439,7 +1441,9 @@ var MKT=[
   {id:"hy", name:"하이일드", dg:2,
    title:"하이일드 스프레드 (ICE BofA)", desc:"신용등급이 낮은 회사채가 미국 국채보다 더 얹어 주는 금리(%p)예요. 높을수록 시장이 불안하다는 뜻이에요."},
   {id:"move",name:"MOVE", sym:"^MOVE",
-   title:"MOVE 채권 변동성 지수", desc:"미국 국채 금리의 예상 변동성이에요. 채권 시장의 VIX로 불려요. 높을수록 시장이 불안하다는 뜻이에요."}
+   title:"MOVE 채권 변동성 지수", desc:"미국 국채 금리의 예상 변동성이에요. 채권 시장의 VIX로 불려요. 높을수록 시장이 불안하다는 뜻이에요."},
+  {id:"pc", name:"풋/콜", dg:2, noFwd:true,
+   title:"풋/콜 비율 (CBOE 전체)", desc:"미국 옵션 시장 전체에서 하락에 거는 풋옵션 거래량을 상승에 거는 콜옵션 거래량으로 나눈 값이에요. 높을수록 하락 대비가 많은 불안한 분위기이고, 낮을수록 낙관이 큰 과열 분위기예요. 이 앱이 하루씩 모아서 기록이 점점 길어져요."}
 ];
 var mkt={}, mktOpen=null;
 var CNN_URL="https://production.dataviz.cnn.io/index/fearandgreed/graphdata";
@@ -1449,7 +1453,7 @@ function mktDemo(){
     for(var i=0;i<n;i++){ ts.push(now-(n-1-i)*86400000*1.45); h.push(+(base+amp*Math.sin(i/45)+amp*.5*Math.sin(i/11)).toFixed(2)); }
     h[n-1]=v; h[n-2]=prev; return {v:v,prev:prev,hist:h,ts:ts};
   }
-  mkt.fg=mk(50,22,38,35); mkt.vix=mk(19,5,21.4,20.6); mkt.hy=mk(4.2,1.1,3.14,3.2); mkt.move=mk(100,14,96.2,98.1);
+  mkt.fg=mk(50,22,38,35); mkt.vix=mk(19,5,21.4,20.6); mkt.hy=mk(4.2,1.1,3.14,3.2); mkt.move=mk(100,14,96.2,98.1); mkt.pc=mk(.85,.12,.91,.88);
   mkt.vol={up:57,sc:71};
   mkt.idx={gspc:demoSeries("^GSPC"),ixic:demoSeries("^NDX"),sox:demoSeries("^SOX")};
 }
@@ -1481,6 +1485,13 @@ function fetchFG(){
       r.cnn0=cut; r.hist=hs.concat(r.hist); r.ts=ts.concat(r.ts);
       return r;
     }).catch(function(){ return r; });
+  });
+}
+function fetchPC(){
+  return getJson(API_BASE+"/pc",30000).then(function(j){
+    var ts=(j&&j.ts)||[], hist=(j&&j.hist)||[], n=hist.length;
+    if(n<1) throw new Error("pc");
+    return {v:hist[n-1], prev:n>1?hist[n-2]:null, hist:hist, ts:ts};
   });
 }
 function fetchHY(){
@@ -1530,18 +1541,18 @@ function fgOld(){
 }
 function loadMkt(force){
   if(S.mode==="demo"||!API_BASE){ mktDemo(); mktRender(); return; }
-  var jobs=[["fg",fetchFG()],["hy",fetchHY()],["vix",loadSeries("^VIX",force).then(mktFromSeries)],["move",loadSeries("^MOVE",force).then(mktFromSeries)]];
+  var jobs=[["pc",fetchPC()],["fg",fetchFG()],["hy",fetchHY()],["vix",loadSeries("^VIX",force).then(mktFromSeries)],["move",loadSeries("^MOVE",force).then(mktFromSeries)]];
   loadSeries("^GSPC",force).then(function(x){ mkt.idx=mkt.idx||{}; mkt.idx.gspc=x; mktRender(); }).catch(function(){});
   loadSeries("^NDX",force).then(function(x){ mkt.idx=mkt.idx||{}; mkt.idx.ixic=x; mktRender(); }).catch(function(){});
   loadSeries("^SOX",force).then(function(x){ mkt.idx=mkt.idx||{}; mkt.idx.sox=x; mktRender(); }).catch(function(){});
   fetchVol().then(function(x){ mkt.vol=x; mktRender(); }).catch(function(){});
   jobs.forEach(function(jb){
-    jb[1].then(function(r){ mkt[jb[0]]=r; if(jb[0]==="fg"||jb[0]==="hy"){ try{ localStorage.setItem("mdd.m."+jb[0],JSON.stringify(r)); }catch(e){} } mktRender(); })
-      .catch(function(){ if(!mkt[jb[0]]&&(jb[0]==="fg"||jb[0]==="hy")){ try{ var c=localStorage.getItem("mdd.m."+jb[0]); if(c) mkt[jb[0]]=JSON.parse(c); }catch(e){} } mktRender(); });
+    jb[1].then(function(r){ mkt[jb[0]]=r; if(jb[0]==="fg"||jb[0]==="hy"||jb[0]==="pc"){ try{ localStorage.setItem("mdd.m."+jb[0],JSON.stringify(r)); }catch(e){} } mktRender(); })
+      .catch(function(){ if(!mkt[jb[0]]&&(jb[0]==="fg"||jb[0]==="hy"||jb[0]==="pc")){ try{ var c=localStorage.getItem("mdd.m."+jb[0]); if(c) mkt[jb[0]]=JSON.parse(c); }catch(e){} } mktRender(); });
   });
 }
 function mktBoxes(){
-  return MKT.map(function(m){
+  return MKT.filter(function(m){ return S.mkOn[m.id]; }).map(function(m){
     var r=mkt[m.id], on=S.mx[m.id].on;
     if(!r) return '<button class="mb" data-mk="'+m.id+'" style="--c:var(--muted)"><div class="k">'+m.name+'</div><div class="v num">–</div><div class="sub"></div></button>';
     var t=tierFor(m.id,r.v), col=on?colorOr(m.id,t,"var(--text)"):"var(--text)", d=r.prev!=null?r.v-r.prev:null;
@@ -1631,7 +1642,7 @@ function mktFwdHtml(m,r){
     '<div class="fwdn">'+S.year+'년 이후 지금과 비슷한 값(범위 안)에 머문 구간을 한 번으로 세요(총 '+res.nd+'일). 평균은 시기별 평균의 평균이고, 시기가 적으면 숫자가 크게 흔들려요. 아직 기간이 지나지 않은 최근 시기는 해당 열에서 빠져요. 나스닥100은 나스닥 100 지수(NDX), 반도체는 필라델피아 반도체 지수(SOX)예요. 지수 가격 기준(배당 제외)이에요.'+(res.n===0?' 비슷한 값이었던 적이 없어요.':'')+'</div>';
 }
 /* ── 황소 vs 곰: 공포 지표들과 S&P 500 흐름을 0~100 점수로 합쳐요 (높을수록 황소) ── */
-var BB_W={fg:18,vix:16,hy:13,move:9,ma:16,dd:13,vol:15}, bbOpen=false, bbX=50, bbInit=false;
+var BB_W={fg:18,vix:16,hy:13,move:9,ma:16,dd:13,vol:15,pc:7}, bbOpen=false, bbX=50, bbInit=false;
 function bbClamp(v){ return Math.max(0,Math.min(100,v)); }
 function bbRankScore(r){   /* 지금 값이 기준 시작 연도 이후 기록에서 얼마나 높은지 → 낮을수록 황소 */
   var h=mktView(r).hist; if(h.length<30) return null;
@@ -1644,6 +1655,7 @@ function bbParts(){
   [["vix","VIX",1],["hy","하이일드",2],["move","MOVE",1]].forEach(function(m){
     if((r=mkt[m[0]])){ var sc=bbRankScore(r); if(sc!=null) parts.push({k:m[0],name:m[1],sc:sc,txt:r.v.toFixed(m[2])}); }
   });
+  if((r=mkt.pc)) parts.push({k:"pc",name:"풋/콜",sc:bbClamp(100*(1.2-r.v)/0.6),txt:r.v.toFixed(2)});
   var g=mkt.idx&&mkt.idx.gspc;
   if(g&&g.c&&g.c.length>210){
     var n=g.c.length, last=g.c[n-1], sum=0, mx=0, i;
@@ -1710,12 +1722,15 @@ function mktSpark(r,col){
 }
 function mktRender(){
   var c=document.getElementById("mktCards"); if(!c) return;
+  var vis=MKT.filter(function(x){ return S.mkOn[x.id]; }).length;
+  c.style.gridTemplateColumns="repeat("+(vis<=4?Math.max(vis,1):(vis<=6?3:4))+",1fr)";
+  document.getElementById("mkt").style.display=vis?"":"none";
   c.innerHTML=mktBoxes(); bbRender();
   var fo=document.getElementById("mktFold"), pn=document.getElementById("mktPanel");
   var m=MKT.filter(function(x){ return x.id===mktOpen; })[0], r=m&&mkt[m.id];
   if(m&&r){
     var hn=""; if(m.id==="hy"&&r.ts&&r.ts.length&&r.ts[0]>Date.UTC(S.year,0,1)+45*86400000){ var f0=new Date(r.ts[0]); hn=" 자료는 "+f0.getUTCFullYear()+"년 "+(f0.getUTCMonth()+1)+"월부터만 있어요."; }
-    pn.innerHTML='<h4>'+m.title+'</h4><p>'+m.desc+hn+'</p>'+mktSpark(r,colorOr(m.id,tierFor(m.id,r.v),"var(--accent)"))+mktFwdHtml(m,r);
+    pn.innerHTML='<h4>'+m.title+'</h4><p>'+m.desc+hn+'</p>'+mktSpark(r,colorOr(m.id,tierFor(m.id,r.v),"var(--accent)"))+(m.noFwd?"":mktFwdHtml(m,r));
     fo.classList.add("open");
   } else if(!m) fo.classList.remove("open");
 }
@@ -2088,6 +2103,11 @@ function themeTiles(){
     return '<button class="th-b" data-theme-id="'+t.id+'" aria-pressed="'+(S.theme===t.id)+'"><div class="pv">'+pv.map(function(c){return '<i style="background:'+c+'"></i>';}).join("")+'</div>'+t.name+'<div class="th-d">'+t.d+'</div></button>';
   }).join("");
 }
+function mkSettings(){
+  return '<h3>상단 지표 카드</h3>'+MKT.map(function(m){
+    return '<div class="rowset"><span>'+m.name+'</span><button class="switch" data-mkon="'+m.id+'" role="switch" aria-checked="'+(!!S.mkOn[m.id])+'" aria-label="'+m.name+' 카드 보기"></button></div>';
+  }).join("");
+}
 function bbSettings(){
   return '<div class="h3row"><h3>황소 vs 곰 보기</h3><button class="switch" id="bbToggle" role="switch" aria-checked="'+(!S.bbOff)+'" aria-label="황소 vs 곰 보기"></button></div>';
 }
@@ -2166,11 +2186,11 @@ function settingsHtml(){
   var head='<div class="shtop"><div class="grab"></div><div class="sh-h"><h2>설정</h2><button class="btn" id="setClose" style="height:36px;padding:0 16px">완료</button></div></div>';
   var done='<div class="shbot"><button class="btn" id="setClose2" style="width:100%;height:46px">완료</button></div>';
   var themes='<h3 style="margin-top:16px">화면 테마</h3><div class="themes">'+themeTiles()+'</div>';
-  if(!S.edit) return head+themes+bbSettings()+'<div class="h3row"><h3>수정 모드</h3><button class="btn ghost" id="keyIn" style="height:34px;padding:0 14px">비밀번호 입력</button></div>'+done;
+  if(!S.edit) return head+themes+bbSettings()+mkSettings()+'<div class="h3row"><h3>수정 모드</h3><button class="btn ghost" id="keyIn" style="height:34px;padding:0 14px">비밀번호 입력</button></div>'+done;
   return head+
     '<h3 style="margin-top:16px">기준 시작 연도</h3>'+
     '<div class="dialw"><div class="dial" id="dial" aria-label="시작 연도"></div><div class="dmark"></div></div>'+
-    '<h3>화면 테마</h3><div class="themes">'+themeTiles()+'</div>'+schemeSeg()+bbSettings()+
+    '<h3>화면 테마</h3><div class="themes">'+themeTiles()+'</div>'+schemeSeg()+bbSettings()+mkSettings()+
     catSettings()+metricSettings()+cloudSettings()+backupSettings()+done;
 }
 /* 폰의 뒤로가기: 열려 있는 설정·검색창을 닫고 기본 화면으로 돌아와요 */
@@ -2307,6 +2327,10 @@ function onSettingsClick(e){
   if((b=t.closest("[data-theme-id]"))){
     var id=b.getAttribute("data-theme-id");
     S.theme=id; if(!S.edit) lsSet(VTHEME_STORE,id); save(); render(); refreshSettings(); return;
+  }
+  if((b=t.closest("[data-mkon]"))){
+    var mid=b.getAttribute("data-mkon"); S.mkOn[mid]=!S.mkOn[mid]; b.setAttribute("aria-checked",String(S.mkOn[mid]));
+    if(!S.mkOn[mid]&&mktOpen===mid) mktOpen=null; save(); mktRender(); return;
   }
   if(t.closest("#bbToggle")){ S.bbOff=!S.bbOff; save(); bbRender(); refreshSettings(); return; }
   if(t.closest("#catToggle")){ if(S.useCats){ S.useCats=false; } else { enableCats(); } save(); render(); refreshSettings(); return; }
