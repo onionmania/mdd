@@ -252,11 +252,17 @@ button{cursor:pointer}
 .chart svg{display:block;width:100%;height:auto}
 .mkt{margin:2px 0 10px}
 .mkt .mbs3{margin-top:0}
-.mbs3.mk4{grid-template-columns:repeat(4,1fr);gap:6px}
+.mbs3.mk4{grid-template-columns:repeat(4,1fr);gap:5px}
 .mbs3.mk4 .mb{padding:8px 6px}
 .mbs3.mk4 .mb .k{font-size:10px;gap:2px}
 .mbs3.mk4 .mb .k i{font-size:9px;padding:2px 4px}
 .mbs3.mk4 .mb .v{font-size:18px}
+.mbs3.mk5{gap:4px}
+.mbs3.mk5 .mb{padding:7px 4px}
+.mbs3.mk5 .mb .k{flex-direction:column;align-items:flex-start;gap:3px;font-size:9.5px;letter-spacing:-.04em}
+.mbs3.mk5 .mb .k i{font-size:8.5px;padding:1px 4px}
+.mbs3.mk5 .mb .v{font-size:15px;letter-spacing:-.03em}
+.mbs3.mk5 .mb .sub{font-size:9.5px}
 .mkt .mb{cursor:pointer;text-align:left;font-family:inherit;width:100%;-webkit-tap-highlight-color:transparent;transition:transform .15s}
 .mkt .mb:active{transform:scale(.97)}
 .mkt .mb.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 55%,transparent)}
@@ -425,6 +431,8 @@ details.legend p{margin:10px 0 0}
 .seg button{border:2px solid var(--line);background:var(--surface2);border-radius:14px;padding:11px 8px;font-size:13px;font-weight:700;text-align:center;line-height:1.35}
 .seg button small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:2px}
 .seg button[aria-pressed="true"]{border-color:var(--accent)}
+.mkpills{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.mkpills .cchip{padding:7px 2px;text-align:center;white-space:nowrap;font-size:12px;min-width:0}
 .mchips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .mchips .cchip{padding:7px 2px;text-align:center;white-space:nowrap;font-size:12px;min-width:0}
 .seg3{grid-template-columns:repeat(3,1fr)}
@@ -1680,8 +1688,8 @@ function bbRender(){
   if(S.bbOff) return;
   var res=bbScore(), sc=res?res.score:50, lab=res?bbLabel(sc):["계산 중…","var(--muted)"], x=Math.max(24,Math.min(76,sc));
   if(!box.firstChild){
-    box.innerHTML='<button class="bbw" id="bbBtn" type="button" aria-expanded="false"><div class="bbt"><span>황소 vs 곰</span><b id="bbLab"></b></div>'+
-      '<div class="bbtrack"><div class="bbbull" id="bbBull" style="width:50%"></div><div class="bbline" id="bbLine" style="left:50%"><svg class="an bull" viewBox="0 0 140 100" aria-hidden="true"><defs><linearGradient id="bgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf7d43"/><stop offset="1" stop-color="#8a4421"/></linearGradient><linearGradient id="bgH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a50"/><stop offset="1" stop-color="#a65a2d"/></linearGradient><linearGradient id="bgHorn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e6d6a8"/><stop offset="1" stop-color="#fffaf0"/></linearGradient></defs><g stroke="#2a1710" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><g class="tail"><path d="M18 46C6 44 2 56 8 68C10 72 15 70 14 66C11 58 13 52 21 51Z" fill="#7a3a1c"/><ellipse cx="9.5" cy="70" rx="4.2" ry="6.5" fill="#2e180d"/></g><g class="lgB"><path d="M44 62C44 76 46 84 48 91L61 91C61 83 60 75 64 64Z" fill="#7a3d1d"/><path d="M47 91h14v5h-14z" fill="#1f120b"/></g><g class="lgB2"><path d="M26 60C24 76 26 84 28 91L41 91C41 83 41 75 45 64Z" fill="#9a4f26"/><path d="M27 91h14v5h-14z" fill="#1f120b"/></g><g class="lgF"><path d="M72 62C72 76 74 84 76 91L89 91C89 83 88 75 92 64Z" fill="#7a3d1d"/><path d="M75 91h14v5h-14z" fill="#1f120b"/></g><g class="lgF2"><path d="M88 60C88 74 90 84 92 91L105 91C105 82 105 72 108 60Z" fill="#9a4f26"/><path d="M91 91h14v5h-14z" fill="#1f120b"/></g><path d="M16 54C12 36 24 26 42 26C58 26 70 17 88 19C106 21 113 33 111 49C109 66 94 71 76 71L40 71C26 71 18 65 16 54Z" fill="url(#bgB)"/><g stroke="none"><ellipse cx="84" cy="27" rx="17" ry="7" fill="#fff" opacity=".14"/><path d="M26 64C40 72 80 72 100 64C96 72 80 74 60 74C42 74 30 72 26 64Z" fill="#000" opacity=".16"/><path d="M60 44L67 56L53 56Z" fill="var(--s0)" stroke="#fff" stroke-width="1.4"/></g><g class="head"><path d="M99 30C113 22 130 28 134 42C138 55 130 67 118 69C108 71 100 62 98 50Z" fill="url(#bgH)"/><ellipse cx="126" cy="57" rx="11" ry="9" fill="#f2dcc2"/><ellipse cx="132" cy="53" rx="1.8" ry="2.4" fill="#2a1710" stroke="none"/><ellipse cx="124" cy="55" rx="1.6" ry="2.2" fill="#2a1710" stroke="none"/><path d="M125 65C125 73 134 73 133 65" fill="none" stroke="#f0c040" stroke-width="2.6"/><path d="M98 36C88 29 83 35 88 41C92 44 97 42 100 41Z" fill="#8a4421"/><path d="M101 31C98 18 104 9 115 9C109 14 109 21 110 31Z" fill="url(#bgHorn)"/><path d="M108 32C106 15 114 4 131 4C123 9 121 17 123 29Z" fill="url(#bgHorn)"/><path d="M108 41Q115 36 123 41Q115 47 108 41Z" fill="#fff" stroke-width="1.4"/><circle cx="116.5" cy="41.5" r="2.5" fill="#1a0f0a" stroke="none"/><path d="M105 34L125 41" fill="none" stroke-width="3.2"/></g></g></svg><svg class="an bear" viewBox="-6 0 146 100" aria-hidden="true"><defs><linearGradient id="beB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6360"/><stop offset="1" stop-color="#3c3331"/></linearGradient><linearGradient id="beH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c706c"/><stop offset="1" stop-color="#4a403d"/></linearGradient></defs><g stroke="#1b1514" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><g class="lgB"><path d="M96 60C96 76 98 86 100 92L116 92C118 84 118 72 116 62Z" fill="#3b3230"/><path d="M99 92h17v4h-17z" fill="#17110f"/></g><g class="lgB2"><path d="M110 60C110 76 112 86 114 92L130 92C132 84 132 72 128 62Z" fill="#4b413e"/><path d="M113 92h17v4h-17z" fill="#17110f"/></g><g class="lgF"><path d="M50 62C50 76 46 86 44 92L60 92C62 84 64 74 66 62Z" fill="#3b3230"/><path d="M43 92h18v4h-18z" fill="#17110f"/></g><g class="lgF2"><path d="M34 60C34 74 30 86 28 92L44 92C46 84 48 74 50 62Z" fill="#4b413e"/><path d="M27 92h18v4h-18z" fill="#17110f"/></g><g class="tail"><circle cx="132" cy="44" r="5.5" fill="#4b413e"/></g><path d="M130 56C134 38 124 26 104 23C86 21 72 14 54 19C38 24 30 36 32 52C34 67 48 72 66 72L104 72C120 72 128 66 130 56Z" fill="url(#beB)"/><g stroke="none"><ellipse cx="62" cy="25" rx="18" ry="7" fill="#fff" opacity=".12"/><path d="M40 66C54 74 96 74 118 66C112 74 96 76 76 76C58 76 44 74 40 66Z" fill="#000" opacity=".18"/><path d="M84 40L96 40L90 52Z" fill="var(--s3)" stroke="#fff" stroke-width="1.4"/></g><g class="head"><circle cx="31" cy="26" r="8" fill="#4b413e"/><circle cx="31" cy="26" r="3.8" fill="#b59580" stroke="none"/><circle cx="12" cy="30" r="7" fill="#4b413e"/><circle cx="12" cy="30" r="3.2" fill="#b59580" stroke="none"/><ellipse cx="22" cy="47" rx="21" ry="20" fill="url(#beH)"/><ellipse cx="10" cy="55" rx="12" ry="9.5" fill="#dcbc98"/><ellipse cx="3.6" cy="49.5" rx="4" ry="3" fill="#1b1514"/><path d="M5 58Q11 63 19 58" fill="none" stroke-width="2"/><path d="M8 59.5l2.2 4.6l2.2-4.2zM14 60l2.2 4.2l2.2-4.6z" fill="#fff" stroke-width="1"/><path d="M19 40Q25 34 32 40Q25 46 19 40Z" fill="#fff" stroke-width="1.4"/><circle cx="24.5" cy="40.5" r="2.5" fill="#1a0f0a" stroke="none"/><path d="M35 34L16 41" fill="none" stroke-width="3.2"/></g></g></svg><i></i><em>💥</em></div></div></button>'+
+    box.innerHTML='<button class="bbw" id="bbBtn" type="button" aria-expanded="false"><div class="bbt"><span>시장 기세</span><b id="bbLab"></b></div>'+
+      '<div class="bbtrack"><div class="bbbull" id="bbBull" style="width:50%"></div><div class="bbline" id="bbLine" style="left:50%"><svg class="an bull" viewBox="0 0 140 100" aria-hidden="true"><defs><linearGradient id="bgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf7d43"/><stop offset="1" stop-color="#8a4421"/></linearGradient><linearGradient id="bgH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a50"/><stop offset="1" stop-color="#a65a2d"/></linearGradient><linearGradient id="bgHorn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e6d6a8"/><stop offset="1" stop-color="#fffaf0"/></linearGradient></defs><g stroke="#2a1710" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><g class="tail"><path d="M18 46C6 44 2 56 8 68C10 72 15 70 14 66C11 58 13 52 21 51Z" fill="#7a3a1c"/><ellipse cx="9.5" cy="70" rx="4.2" ry="6.5" fill="#2e180d"/></g><g class="lgB"><path d="M44 62C44 76 46 84 48 91L61 91C61 83 60 75 64 64Z" fill="#7a3d1d"/><path d="M47 91h14v5h-14z" fill="#1f120b"/></g><g class="lgB2"><path d="M26 60C24 76 26 84 28 91L41 91C41 83 41 75 45 64Z" fill="#9a4f26"/><path d="M27 91h14v5h-14z" fill="#1f120b"/></g><g class="lgF"><path d="M72 62C72 76 74 84 76 91L89 91C89 83 88 75 92 64Z" fill="#7a3d1d"/><path d="M75 91h14v5h-14z" fill="#1f120b"/></g><g class="lgF2"><path d="M88 60C88 74 90 84 92 91L105 91C105 82 105 72 108 60Z" fill="#9a4f26"/><path d="M91 91h14v5h-14z" fill="#1f120b"/></g><path d="M16 54C12 36 24 26 42 26C58 26 70 17 88 19C106 21 113 33 111 49C109 66 94 71 76 71L40 71C26 71 18 65 16 54Z" fill="url(#bgB)"/><g stroke="none"><ellipse cx="84" cy="27" rx="17" ry="7" fill="#fff" opacity=".14"/><path d="M26 64C40 72 80 72 100 64C96 72 80 74 60 74C42 74 30 72 26 64Z" fill="#000" opacity=".16"/><path d="M60 44L67 56L53 56Z" fill="var(--s0)" stroke="#fff" stroke-width="1.4"/></g><g class="head"><path d="M99 30C113 22 130 28 134 42C138 55 130 67 118 69C108 71 100 62 98 50Z" fill="url(#bgH)"/><ellipse cx="126" cy="57" rx="11" ry="9" fill="#f2dcc2"/><ellipse cx="132" cy="53" rx="1.8" ry="2.4" fill="#2a1710" stroke="none"/><ellipse cx="124" cy="55" rx="1.6" ry="2.2" fill="#2a1710" stroke="none"/><path d="M125 65C125 73 134 73 133 65" fill="none" stroke="#f0c040" stroke-width="2.6"/><path d="M98 36C88 29 83 35 88 41C92 44 97 42 100 41Z" fill="#8a4421"/><path d="M101 31C98 18 104 9 115 9C109 14 109 21 110 31Z" fill="url(#bgHorn)"/><path d="M108 32C106 15 114 4 131 4C123 9 121 17 123 29Z" fill="url(#bgHorn)"/><path d="M108 41Q115 36 123 41Q115 47 108 41Z" fill="#fff" stroke-width="1.4"/><circle cx="116.5" cy="41.5" r="2.5" fill="#1a0f0a" stroke="none"/><path d="M105 34L125 41" fill="none" stroke-width="3.2"/></g></g></svg><svg class="an bear" viewBox="-6 0 146 100" aria-hidden="true"><defs><linearGradient id="beB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6360"/><stop offset="1" stop-color="#3c3331"/></linearGradient><linearGradient id="beH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c706c"/><stop offset="1" stop-color="#4a403d"/></linearGradient></defs><g stroke="#1b1514" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><g class="lgB"><path d="M96 60C96 76 98 86 100 92L116 92C118 84 118 72 116 62Z" fill="#3b3230"/><path d="M99 92h17v4h-17z" fill="#17110f"/></g><g class="lgB2"><path d="M110 60C110 76 112 86 114 92L130 92C132 84 132 72 128 62Z" fill="#4b413e"/><path d="M113 92h17v4h-17z" fill="#17110f"/></g><g class="lgF"><path d="M50 62C50 76 46 86 44 92L60 92C62 84 64 74 66 62Z" fill="#3b3230"/><path d="M43 92h18v4h-18z" fill="#17110f"/></g><g class="lgF2"><path d="M34 60C34 74 30 86 28 92L44 92C46 84 48 74 50 62Z" fill="#4b413e"/><path d="M27 92h18v4h-18z" fill="#17110f"/></g><g class="tail"><circle cx="132" cy="44" r="5.5" fill="#4b413e"/></g><path d="M130 56C134 38 124 26 104 23C86 21 72 14 54 19C38 24 30 36 32 52C34 67 48 72 66 72L104 72C120 72 128 66 130 56Z" fill="url(#beB)"/><g stroke="none"><ellipse cx="62" cy="25" rx="18" ry="7" fill="#fff" opacity=".12"/><path d="M40 66C54 74 96 74 118 66C112 74 96 76 76 76C58 76 44 74 40 66Z" fill="#000" opacity=".18"/><path d="M84 40L96 40L90 52Z" fill="var(--s3)" stroke="#fff" stroke-width="1.4"/></g><g class="head"><circle cx="31" cy="26" r="8" fill="#4b413e"/><circle cx="31" cy="26" r="3.8" fill="#b59580" stroke="none"/><circle cx="12" cy="30" r="7" fill="#4b413e"/><circle cx="12" cy="30" r="3.2" fill="#b59580" stroke="none"/><ellipse cx="22" cy="47" rx="21" ry="20" fill="url(#beH)"/><ellipse cx="10" cy="55" rx="12" ry="9.5" fill="#dcbc98"/><ellipse cx="3.6" cy="49.5" rx="4" ry="3" fill="#1b1514"/><path d="M5 58Q11 63 19 58" fill="none" stroke-width="2"/><path d="M8 59.5l2.2 4.6l2.2-4.2zM14 60l2.2 4.2l2.2-4.6z" fill="#fff" stroke-width="1"/><path d="M19 40Q25 34 32 40Q25 46 19 40Z" fill="#fff" stroke-width="1.4"/><circle cx="24.5" cy="40.5" r="2.5" fill="#1a0f0a" stroke="none"/><path d="M35 34L16 41" fill="none" stroke-width="3.2"/></g></g></svg><em>💥</em></div></div></button>'+
       '<div class="fold" id="bbFold"><div class="foldin"><div class="bbp" id="bbPanel"></div></div></div>';
     document.getElementById("bbBtn").onclick=function(){ bbOpen=!bbOpen; this.setAttribute("aria-expanded",bbOpen); document.getElementById("bbFold").classList.toggle("open",bbOpen); bbRender(); };
   }
@@ -1723,8 +1731,8 @@ function mktSpark(r,col){
 function mktRender(){
   var c=document.getElementById("mktCards"); if(!c) return;
   var vis=MKT.filter(function(x){ return S.mkOn[x.id]; }).length;
-  c.style.gridTemplateColumns="repeat("+(vis<=4?Math.max(vis,1):(vis<=6?3:4))+",1fr)";
-  document.getElementById("mkt").style.display=vis?"":"none";
+  c.style.gridTemplateColumns="repeat("+Math.max(vis,1)+",minmax(0,1fr))";
+  document.getElementById("mkt").style.display=vis?"":"none"; c.classList.toggle("mk5",vis>=5);
   c.innerHTML=mktBoxes(); bbRender();
   var fo=document.getElementById("mktFold"), pn=document.getElementById("mktPanel");
   var m=MKT.filter(function(x){ return x.id===mktOpen; })[0], r=m&&mkt[m.id];
@@ -2104,12 +2112,13 @@ function themeTiles(){
   }).join("");
 }
 function mkSettings(){
-  return '<h3>상단 지표 카드</h3>'+MKT.map(function(m){
-    return '<div class="rowset"><span>'+m.name+'</span><button class="switch" data-mkon="'+m.id+'" role="switch" aria-checked="'+(!!S.mkOn[m.id])+'" aria-label="'+m.name+' 카드 보기"></button></div>';
-  }).join("");
+  return '<h3>상단 지표 카드</h3><div class="mkpills">'+MKT.map(function(m){
+    var on=!!S.mkOn[m.id];
+    return '<button class="cchip'+(on?' on':'')+'" data-mkon="'+m.id+'" aria-pressed="'+on+'">'+m.name+'</button>';
+  }).join("")+'</div>';
 }
 function bbSettings(){
-  return '<div class="h3row"><h3>황소 vs 곰 보기</h3><button class="switch" id="bbToggle" role="switch" aria-checked="'+(!S.bbOff)+'" aria-label="황소 vs 곰 보기"></button></div>';
+  return '<div class="h3row"><h3>시장 기세 보기</h3><button class="switch" id="bbToggle" role="switch" aria-checked="'+(!S.bbOff)+'" aria-label="시장 기세 보기"></button></div>';
 }
 function catSettings(){
   return '<div class="h3row"><h3>카테고리</h3><button class="switch" id="catToggle" role="switch" aria-checked="'+S.useCats+'" aria-label="카테고리 사용"></button></div>';
@@ -2329,7 +2338,7 @@ function onSettingsClick(e){
     S.theme=id; if(!S.edit) lsSet(VTHEME_STORE,id); save(); render(); refreshSettings(); return;
   }
   if((b=t.closest("[data-mkon]"))){
-    var mid=b.getAttribute("data-mkon"); S.mkOn[mid]=!S.mkOn[mid]; b.setAttribute("aria-checked",String(S.mkOn[mid]));
+    var mid=b.getAttribute("data-mkon"); S.mkOn[mid]=!S.mkOn[mid]; b.setAttribute("aria-pressed",String(S.mkOn[mid])); b.classList.toggle("on",S.mkOn[mid]);
     if(!S.mkOn[mid]&&mktOpen===mid) mktOpen=null; save(); mktRender(); return;
   }
   if(t.closest("#bbToggle")){ S.bbOff=!S.bbOff; save(); bbRender(); refreshSettings(); return; }
