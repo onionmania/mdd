@@ -81,23 +81,12 @@ button{cursor:pointer}
 .bbw{display:block;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:9px 12px 10px;text-align:left;color:var(--text)}
 .bbt{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--muted);margin-bottom:6px}
 .bbt b{font-size:13px;color:var(--c,var(--text))}
-.bbtrack{position:relative;height:59px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--s3) 26%,var(--surface2));--al:5px;--ar:5px}
+.bbtrack{position:relative;height:104px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--s3) 26%,var(--surface2))}
 .bbbull{position:absolute;left:0;top:0;bottom:0;width:50%;background:linear-gradient(90deg,color-mix(in srgb,var(--s0) 55%,var(--surface2)),color-mix(in srgb,var(--s0) 80%,var(--surface2)));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
 .bbline{position:absolute;top:0;bottom:0;left:50%;width:0;transition:left 1.4s cubic-bezier(.2,.8,.2,1)}
 .bbline i{position:absolute;left:-1px;top:4px;bottom:4px;width:2px;border-radius:2px;background:#fff;opacity:.55}
 .wp{flex:none;font-style:normal;font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 4px;white-space:nowrap}
-.bbline em{position:absolute;left:-10px;top:5px;width:20px;height:20px;font-style:normal;font-size:15px;line-height:20px;text-align:center;opacity:0;animation:bbboom .9s ease-out infinite}
-.an{position:absolute;bottom:1px;height:53px;width:74px;overflow:visible}
-.an.bull{right:-3px;transform-origin:90% 80%;animation:bbhitl .9s cubic-bezier(.5,0,.3,1) infinite}
-.an.bear{left:-3px;transform-origin:10% 80%;animation:bbhitr .9s cubic-bezier(.5,0,.3,1) infinite}
-.an .tail{transform-box:fill-box;transform-origin:20% 30%;animation:bbtail .7s ease-in-out infinite alternate}.an .head{transform-box:fill-box;transform-origin:50% 80%;animation:bbhead .9s ease-in-out infinite}.an .lgB,.an .lgB2,.an .lgF,.an .lgF2{animation:bbleg .45s ease-in-out infinite alternate}.an .lgB2,.an .lgF{animation-delay:.22s}
-.an.bear .head{animation-name:bbheadr}@keyframes bbheadr{0%,100%{transform:rotate(0)}45%{transform:rotate(5deg)}55%{transform:rotate(3deg)}}
-@keyframes bbtail{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}@keyframes bbhead{0%,100%{transform:rotate(0)}45%{transform:rotate(-5deg)}55%{transform:rotate(-3deg)}}
-@keyframes bbhitl{0%,100%{transform:translateX(-3px) rotate(0)}45%{transform:translateX(var(--al)) rotate(-4deg)}55%{transform:translateX(calc(var(--al) - 1px)) rotate(-2deg)}}
-@keyframes bbhitr{0%,100%{transform:translateX(3px) rotate(0)}45%{transform:translateX(calc(var(--ar) * -1)) rotate(4deg)}55%{transform:translateX(calc(var(--ar) * -1 + 1px)) rotate(2deg)}}
-@keyframes bbleg{from{transform:translateY(0)}to{transform:translateY(-1.6px)}}
-@keyframes bbboom{0%,38%{opacity:0;transform:scale(.4) rotate(0)}48%{opacity:1;transform:scale(1.25) rotate(8deg)}70%{opacity:.9;transform:scale(.95) rotate(-6deg)}100%{opacity:0;transform:scale(1.1) rotate(0)}}
-@media (prefers-reduced-motion:reduce){.an,.an g,.bbline em{animation:none!important}.bbline em{opacity:.8}}
+.bbfx{position:absolute;bottom:1px;display:none;max-width:none;pointer-events:none;transition:left 1.4s cubic-bezier(.2,.8,.2,1)}
 .bbl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:5px}
 .bbp{margin-top:8px;border-radius:14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);font-size:12px}
 .bbp h4{margin:0 0 6px;font-size:13px}
@@ -1682,18 +1671,67 @@ function bbScore(){
   return {score:t/w,parts:parts};
 }
 function bbLabel(v){ return v>=80?["황소 압도","var(--s0)"]:v>=60?["황소 우세","var(--s0)"]:v>40?["팽팽해요","var(--text)"]:v>20?["곰 우세","var(--s3)"]:["곰 압도","var(--s3)"]; }
+/* 점수에 따라 6가지 싸움 장면 (fight 폴더의 그림)
+   h=높이(px), w=가로/세로 비율, c=싸움 중심 위치, hit=맞는 순간(ms), len=한 바퀴(ms), dir=흔드는 방향 */
+var BB_FX={
+  bull3:{h:100,w:519/312,c:.57,hit:[720],len:2850,dir:1},
+  bull2:{h:102,w:547/312,c:.5,hit:[225,600,1020],len:2250,dir:1},
+  bull1:{h:94,w:608/267,c:.5},
+  bear1:{h:100,w:618/285,c:.5},
+  bear2:{h:102,w:616/312,c:.5,hit:[450,825,1275],len:2250,dir:-1},
+  bear3:{h:100,w:510/312,c:.47,hit:[680],len:2850,dir:-1}
+}, bbKey="", bbRun=0, bbTimers=[], bbUrl="", bbBlobs={};
+function bbScene(v){ return v>=80?"bull3":v>=65?"bull2":v>=50?"bull1":v>=35?"bear1":v>=20?"bear2":"bear3"; }
+function bbStop(){
+  bbRun++; bbKey=""; bbTimers.forEach(clearTimeout); bbTimers=[];
+  var im=document.getElementById("bbFx"); if(im){ im.onload=null; im.removeAttribute("src"); im.style.display="none"; }
+  if(bbUrl){ URL.revokeObjectURL(bbUrl); bbUrl=""; }
+}
+function bbFight(v,x){
+  var im=document.getElementById("bbFx"); if(!im) return;
+  if(v==null){ bbStop(); return; }
+  var key=bbScene(v), f=BB_FX[key], W=Math.round(f.h*f.w);
+  im.style.height=f.h+"px"; im.style.width=W+"px";
+  /* 경계선을 따라가되, 막대 밖으로 잘리지 않게 */
+  im.style.left="clamp(0px, calc("+x+"% - "+Math.round(W*f.c)+"px), calc(100% - "+W+"px))";
+  if(key===bbKey||document.hidden) return;
+  bbStop(); bbKey=key; im.style.display="block";
+  var run=bbRun;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){ im.src="fight/"+key+"-still.webp"; return; }
+  if(!f.hit){ im.src="fight/"+key+".webp"; return; }
+  var play=function(){
+    if(run!==bbRun) return;
+    var old=bbUrl; bbUrl=URL.createObjectURL(bbBlobs[key]); bbTimers=[];
+    im.onload=function(){
+      im.onload=null; if(old) URL.revokeObjectURL(old);
+      f.hit.forEach(function(t){ bbTimers.push(setTimeout(function(){ bbShake(f.dir); },t)); });
+      bbTimers.push(setTimeout(play,f.len));
+    };
+    im.src=bbUrl;   /* 주소를 새로 만들어야 그림이 처음부터 다시 움직여서 흔들림과 맞아요 */
+  };
+  if(bbBlobs[key]) play();
+  else fetch("fight/"+key+".webp").then(function(r){ if(!r.ok) throw 0; return r.blob(); })
+    .then(function(b){ bbBlobs[key]=b; play(); })
+    .catch(function(){ if(run===bbRun) bbKey=""; });
+}
+function bbShake(dir){
+  var tr=document.querySelector(".bbtrack"); if(!tr||!tr.animate) return;
+  tr.animate([{transform:"translate(0,0)"},{transform:"translate("+6*dir+"px,2px)"},{transform:"translate("+-3*dir+"px,-2px)"},{transform:"translate(0,0)"}],240);
+  tr.animate([{filter:"brightness(1)"},{filter:"brightness(1.45)",offset:.25},{filter:"brightness(1)"}],240);
+}
+document.addEventListener("visibilitychange",function(){ if(document.hidden) bbStop(); else bbRender(); });
 function bbRender(){
   var box=document.getElementById("bb"); if(!box) return;
   box.style.display=S.bbOff?"none":"";
-  if(S.bbOff) return;
+  if(S.bbOff){ bbStop(); return; }
   var res=bbScore(), sc=res?res.score:50, lab=res?bbLabel(sc):["계산 중…","var(--muted)"], x=Math.max(24,Math.min(76,sc));
   if(!box.firstChild){
     box.innerHTML='<button class="bbw" id="bbBtn" type="button" aria-expanded="false"><div class="bbt"><span>시장 기세</span><b id="bbLab"></b></div>'+
-      '<div class="bbtrack"><div class="bbbull" id="bbBull" style="width:50%"></div><div class="bbline" id="bbLine" style="left:50%"><svg class="an bull" viewBox="0 0 140 100" aria-hidden="true"><defs><linearGradient id="bgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf7d43"/><stop offset="1" stop-color="#8a4421"/></linearGradient><linearGradient id="bgH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a50"/><stop offset="1" stop-color="#a65a2d"/></linearGradient><linearGradient id="bgHorn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e6d6a8"/><stop offset="1" stop-color="#fffaf0"/></linearGradient></defs><g stroke="#2a1710" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><g class="tail"><path d="M18 46C6 44 2 56 8 68C10 72 15 70 14 66C11 58 13 52 21 51Z" fill="#7a3a1c"/><ellipse cx="9.5" cy="70" rx="4.2" ry="6.5" fill="#2e180d"/></g><g class="lgB"><path d="M44 62C44 76 46 84 48 91L61 91C61 83 60 75 64 64Z" fill="#7a3d1d"/><path d="M47 91h14v5h-14z" fill="#1f120b"/></g><g class="lgB2"><path d="M26 60C24 76 26 84 28 91L41 91C41 83 41 75 45 64Z" fill="#9a4f26"/><path d="M27 91h14v5h-14z" fill="#1f120b"/></g><g class="lgF"><path d="M72 62C72 76 74 84 76 91L89 91C89 83 88 75 92 64Z" fill="#7a3d1d"/><path d="M75 91h14v5h-14z" fill="#1f120b"/></g><g class="lgF2"><path d="M88 60C88 74 90 84 92 91L105 91C105 82 105 72 108 60Z" fill="#9a4f26"/><path d="M91 91h14v5h-14z" fill="#1f120b"/></g><path d="M16 54C12 36 24 26 42 26C58 26 70 17 88 19C106 21 113 33 111 49C109 66 94 71 76 71L40 71C26 71 18 65 16 54Z" fill="url(#bgB)"/><g stroke="none"><ellipse cx="84" cy="27" rx="17" ry="7" fill="#fff" opacity=".14"/><path d="M26 64C40 72 80 72 100 64C96 72 80 74 60 74C42 74 30 72 26 64Z" fill="#000" opacity=".16"/><path d="M60 44L67 56L53 56Z" fill="var(--s0)" stroke="#fff" stroke-width="1.4"/></g><g class="head"><path d="M99 30C113 22 130 28 134 42C138 55 130 67 118 69C108 71 100 62 98 50Z" fill="url(#bgH)"/><ellipse cx="126" cy="57" rx="11" ry="9" fill="#f2dcc2"/><ellipse cx="132" cy="53" rx="1.8" ry="2.4" fill="#2a1710" stroke="none"/><ellipse cx="124" cy="55" rx="1.6" ry="2.2" fill="#2a1710" stroke="none"/><path d="M125 65C125 73 134 73 133 65" fill="none" stroke="#f0c040" stroke-width="2.6"/><path d="M98 36C88 29 83 35 88 41C92 44 97 42 100 41Z" fill="#8a4421"/><path d="M101 31C98 18 104 9 115 9C109 14 109 21 110 31Z" fill="url(#bgHorn)"/><path d="M108 32C106 15 114 4 131 4C123 9 121 17 123 29Z" fill="url(#bgHorn)"/><path d="M108 41Q115 36 123 41Q115 47 108 41Z" fill="#fff" stroke-width="1.4"/><circle cx="116.5" cy="41.5" r="2.5" fill="#1a0f0a" stroke="none"/><path d="M105 34L125 41" fill="none" stroke-width="3.2"/></g></g></svg><svg class="an bear" viewBox="-6 0 146 100" aria-hidden="true"><defs><linearGradient id="beB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6360"/><stop offset="1" stop-color="#3c3331"/></linearGradient><linearGradient id="beH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c706c"/><stop offset="1" stop-color="#4a403d"/></linearGradient></defs><g stroke="#1b1514" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><g class="lgB"><path d="M96 60C96 76 98 86 100 92L116 92C118 84 118 72 116 62Z" fill="#3b3230"/><path d="M99 92h17v4h-17z" fill="#17110f"/></g><g class="lgB2"><path d="M110 60C110 76 112 86 114 92L130 92C132 84 132 72 128 62Z" fill="#4b413e"/><path d="M113 92h17v4h-17z" fill="#17110f"/></g><g class="lgF"><path d="M50 62C50 76 46 86 44 92L60 92C62 84 64 74 66 62Z" fill="#3b3230"/><path d="M43 92h18v4h-18z" fill="#17110f"/></g><g class="lgF2"><path d="M34 60C34 74 30 86 28 92L44 92C46 84 48 74 50 62Z" fill="#4b413e"/><path d="M27 92h18v4h-18z" fill="#17110f"/></g><g class="tail"><circle cx="132" cy="44" r="5.5" fill="#4b413e"/></g><path d="M130 56C134 38 124 26 104 23C86 21 72 14 54 19C38 24 30 36 32 52C34 67 48 72 66 72L104 72C120 72 128 66 130 56Z" fill="url(#beB)"/><g stroke="none"><ellipse cx="62" cy="25" rx="18" ry="7" fill="#fff" opacity=".12"/><path d="M40 66C54 74 96 74 118 66C112 74 96 76 76 76C58 76 44 74 40 66Z" fill="#000" opacity=".18"/><path d="M84 40L96 40L90 52Z" fill="var(--s3)" stroke="#fff" stroke-width="1.4"/></g><g class="head"><circle cx="31" cy="26" r="8" fill="#4b413e"/><circle cx="31" cy="26" r="3.8" fill="#b59580" stroke="none"/><circle cx="12" cy="30" r="7" fill="#4b413e"/><circle cx="12" cy="30" r="3.2" fill="#b59580" stroke="none"/><ellipse cx="22" cy="47" rx="21" ry="20" fill="url(#beH)"/><ellipse cx="10" cy="55" rx="12" ry="9.5" fill="#dcbc98"/><ellipse cx="3.6" cy="49.5" rx="4" ry="3" fill="#1b1514"/><path d="M5 58Q11 63 19 58" fill="none" stroke-width="2"/><path d="M8 59.5l2.2 4.6l2.2-4.2zM14 60l2.2 4.2l2.2-4.6z" fill="#fff" stroke-width="1"/><path d="M19 40Q25 34 32 40Q25 46 19 40Z" fill="#fff" stroke-width="1.4"/><circle cx="24.5" cy="40.5" r="2.5" fill="#1a0f0a" stroke="none"/><path d="M35 34L16 41" fill="none" stroke-width="3.2"/></g></g></svg><em>💥</em></div></div></button>'+
+      '<div class="bbtrack"><div class="bbbull" id="bbBull" style="width:50%"></div><div class="bbline" id="bbLine" style="left:50%"><i></i></div><img class="bbfx" id="bbFx" alt="" aria-hidden="true"></div></button>'+
       '<div class="fold" id="bbFold"><div class="foldin"><div class="bbp" id="bbPanel"></div></div></div>';
     document.getElementById("bbBtn").onclick=function(){ bbOpen=!bbOpen; this.setAttribute("aria-expanded",bbOpen); document.getElementById("bbFold").classList.toggle("open",bbOpen); bbRender(); };
   }
-  var tr=document.querySelector(".bbtrack"); if(tr){ tr.style.setProperty("--al",(3+7*sc/100).toFixed(1)+"px"); tr.style.setProperty("--ar",(3+7*(1-sc/100)).toFixed(1)+"px"); }
+  bbFight(res?sc:null,x);
   var lab_=document.getElementById("bbLab"); lab_.textContent=lab[0]+(res?" · "+sc.toFixed(0):""); lab_.style.setProperty("--c",lab[1]);
   if(x!==bbX||!bbInit){
     bbX=x; var go=function(){ document.getElementById("bbBull").style.width=x+"%"; document.getElementById("bbLine").style.left=x+"%"; };
