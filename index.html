@@ -81,7 +81,7 @@ button{cursor:pointer}
 .bbw{display:block;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:9px 12px 10px;text-align:left;color:var(--text)}
 .bbt{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--muted);margin-bottom:6px}
 .bbt b{font-size:13px;color:var(--c,var(--text))}
-.bbtrack{position:relative;height:104px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--s3) 26%,var(--surface2))}
+.bbtrack{position:relative;height:62px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--s3) 26%,var(--surface2))}
 .bbbull{position:absolute;left:0;top:0;bottom:0;width:50%;background:linear-gradient(90deg,color-mix(in srgb,var(--s0) 55%,var(--surface2)),color-mix(in srgb,var(--s0) 80%,var(--surface2)));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
 .bbline{position:absolute;top:0;bottom:0;left:50%;width:0;transition:left 1.4s cubic-bezier(.2,.8,.2,1)}
 .bbline i{position:absolute;left:-1px;top:4px;bottom:4px;width:2px;border-radius:2px;background:#fff;opacity:.55}
@@ -1674,12 +1674,12 @@ function bbLabel(v){ return v>=80?["황소 압도","var(--s0)"]:v>=60?["황소 �
 /* 점수에 따라 6가지 싸움 장면 (fight 폴더의 그림)
    h=높이(px), w=가로/세로 비율, c=싸움 중심 위치, hit=맞는 순간(ms), len=한 바퀴(ms), dir=흔드는 방향 */
 var BB_FX={
-  bull3:{h:100,w:519/312,c:.57,hit:[720],len:2850,dir:1},
-  bull2:{h:102,w:547/312,c:.5,hit:[225,600,1020],len:2250,dir:1},
-  bull1:{h:94,w:608/267,c:.5},
-  bear1:{h:100,w:618/285,c:.5},
-  bear2:{h:102,w:616/312,c:.5,hit:[450,825,1275],len:2250,dir:-1},
-  bear3:{h:100,w:510/312,c:.47,hit:[680],len:2850,dir:-1}
+  bull3:{h:60,w:519/312,c:.57,hit:[720],len:2850,dir:1},
+  bull2:{h:61,w:547/312,c:.5,hit:[225,600,1020],len:2250,dir:1},
+  bull1:{h:56,w:608/267,c:.5},
+  bear1:{h:60,w:618/285,c:.5},
+  bear2:{h:61,w:616/312,c:.5,hit:[450,825,1275],len:2250,dir:-1},
+  bear3:{h:60,w:510/312,c:.47,hit:[680],len:2850,dir:-1}
 }, bbKey="", bbRun=0, bbTimers=[], bbUrl="", bbBlobs={};
 function bbScene(v){ return v>=80?"bull3":v>=65?"bull2":v>=50?"bull1":v>=35?"bear1":v>=20?"bear2":"bear3"; }
 function bbStop(){
