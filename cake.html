@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 5단 케이크</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0e1f;--card:#10162c;--soft:#1a2242;--line:#222b4d;--ink:#f4f7ff;--mut:#9aa6c8;--c:#22d3ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;word-break:keep-all;overflow-x:clip}
+main{max-width:960px;margin:0 auto;padding:18px 14px 36px}
+html{background:var(--bg)}
+h1{font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.04em;margin:0 4px}
+.lead{margin:4px 4px 0;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>
+if(window.parent!==window){ try{
+  const css=[...parent.document.querySelectorAll("style")].map(e=>(e.textContent.match(/@font-face\s*\{[^}]*\}/g)||[]).join("")).join("");
+  document.head.insertAdjacentHTML("beforeend","<style>"+css+"h1{display:none}main{padding-top:4px}</style>");
+}catch(e){} }
+</script></head><body><main>
+<h1>AI 5단 케이크</h1>
+<p class="lead">젠슨 황이 AI 산업을 설명한 비유예요. 층을 눌러 보세요.</p>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-items:center}
+#cake{display:block;width:100%;max-width:440px;margin:6px auto 0;overflow:visible;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.tier{cursor:pointer;outline:none;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.tier .wall{fill:var(--bg)}
+.tier .tint{fill:var(--t);opacity:.05;transition:opacity .3s}
+.tier .edge{fill:none;stroke:var(--t);stroke-width:1.6;stroke-linecap:round;opacity:.5;transition:opacity .3s,stroke-width .3s}
+.tier text{fill:var(--t);opacity:.75;font-weight:800;font-size:18px;text-anchor:middle;letter-spacing:-.02em;pointer-events:none;transition:opacity .3s}
+.tier.on .tint{opacity:.2}
+.tier.on .edge{opacity:1;stroke-width:2.4}
+.tier.on{filter:drop-shadow(0 0 4px var(--t)) drop-shadow(0 0 14px var(--t))}
+.tier.on text{fill:#fff;opacity:1}
+.tier:hover .edge,.tier:hover text{opacity:1}
+.tier:focus-visible .edge{stroke-width:3.4;opacity:1}
+@media(min-width:760px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:10px}#cake{max-width:480px}h1{font-size:34px}}
+</style>
+<div class="two">
+<svg id="cake" viewBox="0 0 360 362" role="group" aria-label="5단 케이크. 아래부터 에너지, 칩, 인프라, 모델, 응용 서비스"></svg>
+<style>
+.panel{background:var(--card);border-radius:20px;padding:16px 16px 8px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--c) 18%,transparent);transition:border-color .3s,box-shadow .3s}
+.top{display:flex;align-items:center;gap:10px}
+.top h2{flex:1;margin:0;font-size:21px;font-weight:800;letter-spacing:-.04em;line-height:1.25}
+.fl{flex:none;min-width:42px;text-align:center;border-radius:10px;padding:5px 9px;font-weight:800;font-size:14px}
+.nav{display:flex;gap:4px}
+.nav button{width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);font:700 18px/1 inherit;cursor:pointer;display:grid;place-items:center}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible{outline:2px solid #8fb2ff;outline-offset:2px}
+.say{margin:8px 0 6px;color:var(--mut);text-wrap:pretty}
+.st{list-style:none;margin:0;padding:0}
+.st li{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}
+.row{flex:1;display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:52px;padding:4px 0;text-align:left;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit}
+button.row{cursor:pointer}
+.st b{color:var(--c);font-size:15.5px;font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}
+.nm{line-height:1.3;font-size:14.5px;font-weight:600}
+.nm small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}
+.nm em{font-style:normal;font-size:11px;font-weight:700;padding:1px 5px;margin-left:5px;border-radius:5px;background:var(--soft);color:var(--mut);white-space:nowrap;vertical-align:1px}
+.cap{font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.del{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:none;color:#ff7a70;font:400 22px/1 inherit;cursor:pointer}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:2px solid var(--c);padding:12px 0 2px;font-weight:700}
+.sum strong{color:var(--c);font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.note{margin:0;font-size:12.5px;color:var(--mut)}
+.acts{display:flex;gap:8px;margin:12px 0 8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 14.5px inherit;font-family:inherit;cursor:pointer}
+.btn.main{flex:1;border-color:var(--c);color:var(--c);background:none}
+.btn[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--bg)}
+form{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:8px;margin:0 0 10px;padding:12px;border-radius:14px;background:var(--soft)}
+form[hidden],[hidden]{display:none!important}
+form label{font-size:12.5px;color:var(--mut);display:grid;gap:3px}
+input{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:16px inherit;font-family:inherit}
+input:focus-visible,.row:focus-visible{outline:2px solid #8fb2ff;outline-offset:1px}
+form p{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--mut)}
+form p.err{color:#ff9a92}
+footer{margin:16px 6px 0;font-size:13px;color:var(--mut)}
+footer a{color:inherit}
+</style>
+<section class="panel" aria-live="polite">
+<div class="top"><span class="fl" id="fl"></span><h2 id="nm"></h2><div class="nav"><button id="dn" aria-label="아래층"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button id="up" aria-label="위층"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button></div></div>
+<p class="say" id="say"></p><ul class="st" id="st"></ul>
+<p class="note" id="live" role="status"></p><div class="sum"><span id="cnt"></span><strong id="tot"></strong></div><p class="note" id="note"></p>
+<div class="acts"><button type="button" class="btn main" id="add">＋ 종목 추가</button><button type="button" class="btn" id="edit" aria-pressed="false">종목 빼기</button><button type="button" class="btn" id="undo" hidden>되돌리기</button><button type="button" class="btn" id="reset" hidden>처음 목록으로</button></div>
+<form id="fm" hidden novalidate>
+<label>티커 (꼭 적기)<input id="ft" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="8" placeholder="예: MRVL"></label>
+<label>회사 이름 (안 적어도 돼요)<input id="fn" autocomplete="off" maxlength="30"></label>
+<p id="fh"></p>
+<button type="submit" class="btn main" id="ok">넣기</button><button type="button" class="btn" id="no">닫기</button>
+</form>
+</section></div>
+<footer>층 구분과 설명은 <a href="https://blogs.nvidia.com/blog/ai-5-layer-cake" target="_blank" rel="noopener">젠슨 황의 글(2026년 3월)</a>을 따랐어요. 종목은 Claude가 골라 나눈 것이고, 젠슨 황이 회사를 지목한 건 아니에요. 여러 층에 걸친 회사는 대표 층 한 곳에만 넣었어요. 시가총액은 열 때마다 야후 파이낸스에서 새로 받아요. 연결이 안 되면 2026년 12월 조사값을 보여드려요. 직접 바꾼 목록은 이 기기의 브라우저에만 저장돼요. 투자 추천이 아니에요.</footer>
+</main>
+<script>
+{
+// 내 앱 목록에 있는 종목
+let MINE=new Set("SPY QQQ SOXX SCHD AAPL MSFT GOOGL AMZN META TSLA ORCL NVDA AVGO AMD MRVL ARM TSM ASML SNDK MU CDNS SNPS LITE COHR GLW".split(" "));
+// 시가총액 단위: 10억 달러 (2026년 12월 중·하순 조사값)
+const DB={
+GEV:["GE 버노바","가스터빈·전력망 설비",211.5],NEE:["넥스트에라 에너지","재생에너지·전력회사",174.2],ETN:["이튼","전력 분배 장비",128],CEG:["컨스텔레이션 에너지","미국 최대 원전 운영사",98.7],BE:["블룸 에너지","데이터센터용 연료전지",63],VST:["비스트라","원전·가스 발전",50],CCJ:["카메코","원전 연료 우라늄",29.5],
+NVDA:["엔비디아","AI용 GPU",3240],AVGO:["브로드컴","맞춤형 AI 칩·통신 칩",1860],TSM:["TSMC","칩 위탁 생산",1670],MU:["마이크론","AI용 고속 메모리",875],AMD:["AMD","GPU·서버 CPU",780],ASML:["ASML","칩 새기는 노광 장비",518],INTC:["인텔","CPU·칩 생산",302],
+CSCO:["시스코","네트워크 장비",515],ORCL:["오라클","AI 클라우드",371],ANET:["아리스타 네트웍스","데이터센터 네트워크",286],DELL:["델","AI 서버",217],EQIX:["에퀴닉스","데이터센터 임대",106],VRT:["버티브","데이터센터 전원·냉각",72],CRWV:["코어위브","GPU 전문 클라우드",32],
+GOOGL:["알파벳","제미나이",3520],MSFT:["마이크로소프트","오픈AI 지분·자체 모델",3410],AMZN:["아마존","노바·앤트로픽 투자",2950],SPCX:["스페이스X","그록을 만든 xAI 합병",2110],ANT:["앤트로픽","클로드",2060],META:["메타","메타 AI",1870],BABA:["알리바바","Qwen 모델",222],
+TSLA:["테슬라","자율주행·로봇",1550],PLTR:["팔란티어","기업·정부용 AI 분석",496],CRWD:["크라우드스트라이크","AI 보안",261],APP:["앱러빈","AI 광고",165],ISRG:["인튜이티브 서지컬","수술 로봇",150],CRM:["세일즈포스","고객 관리 AI",123],NOW:["서비스나우","업무 자동화",82],
+// 직접 추가할 때 자동으로 채워 주는 종목
+AAPL:["애플","기기 속 AI",4960],ARM:["Arm","칩 설계 원본",198],MRVL:["마벨","맞춤형 칩·통신 칩",142],SNDK:["샌디스크","저장용 메모리",139],GLW:["코닝","광섬유",92],CDNS:["케이던스","칩 설계 소프트웨어",76],LITE:["루멘텀","광통신 부품",57],COHR:["코히런트","광통신 부품",51]
+};
+try{ if(window.parent!==window && parent.S && parent.S.tickers.length) MINE=new Set(parent.S.tickers); }catch(e){}
+const L=[
+{n:"에너지",c:"#ffc94d",say:"맨 아래 토대예요. AI가 답을 만드는 순간마다 전기가 들어서, AI를 얼마나 늘릴 수 있는지가 여기서 정해져요.",d:"GEV NEE ETN CEG BE VST CCJ"},
+{n:"칩",c:"#34e3a8",say:"전기를 계산으로 바꾸는 층이에요. 칩이 좋아지는 만큼 AI가 빨리 커지고 값도 싸져요.",d:"NVDA AVGO TSM MU AMD ASML INTC"},
+{n:"인프라",c:"#22d3ee",say:"땅, 건물, 냉각, 네트워크를 묶어 칩 수만 개를 한 대처럼 돌리는 층이에요. 젠슨 황은 ‘AI 공장’이라고 불러요.",d:"CSCO ORCL ANET DELL EQIX VRT CRWV"},
+{n:"모델",c:"#a78bfa",say:"글, 그림, 단백질, 물리 세계까지 이해하는 AI의 두뇌예요. 챗봇 같은 언어 모델은 그중 하나일 뿐이에요.",d:"GOOGL MSFT AMZN SPCX ANT META BABA"},
+{n:"응용 서비스",c:"#ff5fa8",say:"맨 위, 실제로 돈을 버는 층이에요. 젠슨 황은 신약 개발, 로봇, 법률 도우미, 자율주행차를 예로 들었어요.",d:"TSLA PLTR CRWD APP ISRG CRM NOW"}
+];
+// ── 케이크 그리기: 네온 선으로 된 원기둥 5개 ──
+const cx=180,RX=[150,134,118,102,86],H=52,K=.2;
+let yb=320,out=`<ellipse cx="180" cy="322" rx="172" ry="36" fill="none" stroke="#3a4a86" stroke-width="1" opacity=".55"/>`;
+L.forEach((f,i)=>{
+  const rx=RX[i],ry=+(rx*K).toFixed(1),yt=yb-H,l=cx-rx,r=cx+rx;
+  const wall=`M${l} ${yt}V${yb}A${rx} ${ry} 0 0 0 ${r} ${yb}V${yt}A${rx} ${ry} 0 0 0 ${l} ${yt}Z`;
+  const top=`<ellipse cx="${cx}" cy="${yt}" rx="${rx}" ry="${ry}"`;
+  out+=`<g class="tier" style="--t:${f.c}" data-i="${i}" role="button" tabindex="0" aria-label="${i+1}층 ${f.n}">
+  <path class="wall" d="${wall}"/><path class="tint" d="${wall}"/>${top} class="wall"/>${top} class="tint"/>
+  <path class="edge" d="${wall}"/>${top} class="edge"/>
+  <text x="${cx}" y="${yb-H/2+ry+6}">${i+1}층 ${f.n}</text></g>`;
+  yb=yt;
+});
+const $=i=>document.getElementById(i),svg=$("cake");
+svg.innerHTML=out;
+const tiers=[...svg.querySelectorAll(".tier")]; let cur=0;
+const KEY="cake.v1", API="https://mdd.dbjsh671.workers.dev";
+const base=i=>L[i].d.split(" ").map(t=>({t}));
+let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const list=i=>Array.isArray(saved[i])?saved[i]:base(i);
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+const esc=v=>String(v).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const money=v=>v>=1000?(v/1000).toFixed(2)+"조 달러":Math.round(v*10).toLocaleString("ko-KR")+"억 달러";
+
+// ── 시가총액 실시간: 앱의 Worker를 거쳐 야후에서 받아요 ──
+const live={};            // 티커 → {c:10억 달러, name, currency}
+let state="load", at=null;
+async function quotes(tickers){
+  const y="https://query1.finance.yahoo.com/v7/finance/quote?symbols="+tickers.map(t=>encodeURIComponent(t.replace(/\./g,"-"))).join(",");
+  const ac=new AbortController(), to=setTimeout(()=>ac.abort(),12000);
+  try{
+    const r=await fetch(API+"/y?u="+encodeURIComponent(y),{signal:ac.signal,cache:"no-store"});
+    if(!r.ok) throw new Error("http "+r.status);
+    const rows=(await r.json()).quoteResponse.result, out={};
+    rows.forEach(q=>{const t=tickers.find(t=>t.replace(/\./g,"-")===q.symbol);
+      if(t) out[t]={c:q.marketCap&&q.currency==="USD"?q.marketCap/1e9:null,name:q.shortName||q.longName||t,currency:q.currency}});
+    return out;
+  } finally{clearTimeout(to)}
+}
+async function refresh(){
+  state="load"; draw();
+  try{
+    const all=[...new Set(L.flatMap((f,i)=>list(i).map(s=>s.t)))];
+    const got=await quotes(all);
+    if(!Object.values(got).some(q=>q.c!=null)) throw new Error("empty");
+    Object.assign(live,got); state="ok"; at=new Date();
+  }catch(e){state="fail"}
+  draw();
+}
+const info=s=>{const d=DB[s.t], q=live[s.t], now=q&&q.c!=null;
+  return {t:s.t, n:s.n||(d?d[0]:q?q.name:s.t), r:d?d[1]:"직접 추가", c:now?q.c:d?d[2]:null, old:!now}};
+
+let editing=false, last=null;
+function draw(){
+  const rows=list(cur).map(info).sort((a,b)=>(b.c??-1)-(a.c??-1));
+  $("st").innerHTML=rows.map(s=>`<li><div class="row"><b>${esc(s.t)}</b><span class="nm">${esc(s.n)}${MINE.has(s.t)?"<em>내 목록</em>":""}<small>${esc(s.r)}</small></span><span class="cap">${s.c==null?"—":money(s.c)+(state==="ok"&&s.old?" *":"")}</span></div>${editing?`<button type="button" class="del" data-del="${esc(s.t)}" aria-label="${esc(s.t)} 빼기">×</button>`:""}</li>`).join("");
+  const known=rows.filter(s=>s.c!=null), none=rows.length-known.length;
+  $("cnt").textContent=`${known.length}개 시가총액 합계`;
+  $("tot").textContent=money(known.reduce((a,s)=>a+s.c,0));
+  $("live").textContent=state==="load"?"시가총액을 불러오는 중이에요…":state==="ok"?`${at.toLocaleTimeString("ko-KR",{hour:"numeric",minute:"2-digit"})}에 불러온 시가총액이에요.`:"실시간 연결이 안 돼서 2026년 12월 조사값을 보여드려요.";
+  $("note").textContent=!rows.length?"이 층이 비었어요. ‘종목 추가’로 채워 보세요.":none?`시가총액을 아직 모르는 ${none}개는 합계에서 뺐어요.`:state==="ok"&&rows.some(s=>s.old)?"* 표시는 새 값을 못 받아 12월 조사값을 쓴 거예요.":"";
+  $("undo").hidden=!(last&&last.i===cur);
+  $("reset").hidden=!(editing&&Array.isArray(saved[cur]));
+  $("edit").setAttribute("aria-pressed",editing);$("edit").textContent=editing?"빼기 끝내기":"종목 빼기";
+}
+function hint(t,err){$("fh").textContent=t;$("fh").className=err?"err":""}
+function openForm(){$("fm").hidden=false;$("ft").value=$("fn").value="";hint("티커만 적어도 돼요. 시가총액은 알아서 가져와요.");$("ft").focus()}
+function closeForm(){$("fm").hidden=true}
+$("fm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const t=$("ft").value.trim().toUpperCase(), n=$("fn").value.trim(), i=cur;
+  if(!/^[A-Z0-9.\-]{1,8}$/.test(t)) return hint("티커를 영문으로 적어 주세요. 예: MRVL",true);
+  $("ok").disabled=true; hint("시가총액을 가져오는 중이에요…");
+  try{
+    const q=(await quotes([t]))[t];
+    if(!q) return hint(`${t} 티커를 찾지 못했어요. 철자를 확인해 주세요.`,true);
+    if(q.currency&&q.currency!=="USD") return hint("미국에 상장된 티커만 넣을 수 있어요.",true);
+    live[t]=q;
+  }catch(err){}  // 연결이 안 되면 일단 넣고, 다음에 열 때 채워요
+  finally{$("ok").disabled=false}
+  const old=list(i).find(s=>s.t===t), rows=list(i).filter(s=>s.t!==t);
+  rows.push({t,n:n||(old&&old.n)||""});
+  saved[i]=rows; last=null; store(); if(i===cur) closeForm(); draw();
+});
+$("st").addEventListener("click",e=>{
+  const d=e.target.closest("[data-del]");
+  if(d){last={i:cur,rows:list(cur)};saved[cur]=list(cur).filter(s=>s.t!==d.dataset.del);store();closeForm();draw()}
+});
+$("add").onclick=()=>$("fm").hidden?openForm():closeForm();
+$("no").onclick=closeForm;
+$("edit").onclick=()=>{editing=!editing;closeForm();draw()};
+$("undo").onclick=()=>{if(!last)return;saved[last.i]=last.rows;last=null;store();draw()};
+$("reset").onclick=()=>{last={i:cur,rows:list(cur)};delete saved[cur];store();closeForm();draw()};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+function pick(i){
+  if(i!==cur) closeForm();
+  cur=i; const f=L[i];
+  tiers.forEach((t,k)=>{t.classList.toggle("on",k===i);t.setAttribute("aria-pressed",k===i);t.style.transform=`translateY(${k<i?0:k===i?(i?-8:0):(i?-16:-10)}px)`});
+  $("fl").textContent=(i+1)+"층";$("fl").style.cssText=`border:1.5px solid ${f.c};color:${f.c}`;document.querySelector(".panel").style.setProperty("--c",f.c);
+  $("nm").textContent=f.n;$("say").textContent=f.say;draw();
+  $("dn").disabled=i===0;$("up").disabled=i===4;
+}
+svg.addEventListener("click",e=>{const t=e.target.closest(".tier");if(t)pick(+t.dataset.i)});
+svg.addEventListener("keydown",e=>{const d={ArrowUp:1,ArrowDown:-1}[e.key];if(d){e.preventDefault();const n=Math.max(0,Math.min(4,cur+d));pick(n);tiers[n].focus()}else if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(+e.target.closest(".tier").dataset.i)}});
+$("dn").onclick=()=>pick(cur-1);$("up").onclick=()=>pick(cur+1);
+pick(0);
+refresh();
+}
+</script></body></html>
