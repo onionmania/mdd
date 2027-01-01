@@ -132,8 +132,13 @@ button{cursor:pointer}
 .cakeov{background:#0a0e1f;color:#f4f7ff}
 .cakeov .maph svg{flex:none;width:20px;height:20px;margin-right:-3px}
 .cakeov .maph button{background:#1a2242;color:#f4f7ff}
+.retov .maph svg{flex:none;width:20px;height:20px;margin-right:-3px}
 .cakeb{flex:1;min-height:0}
 .cakeb iframe{width:100%;height:100%;border:0;display:block;background:#0a0e1f}
+.retov .cakeb iframe{background:transparent}
+.retov.on{background:#F3F5F9;color:#191c22}
+.retov.dark{background:#0E1014;color:#eef0f4}
+.retov .maph button{background:rgba(127,127,127,.18);color:inherit}
 
 .btn{height:44px;padding:0 18px;border:0;border-radius:14px;background:var(--accent);color:var(--onaccent);font-weight:700}
 .btn:active{transform:scale(.97)}
@@ -647,7 +652,12 @@ details.legend p{margin:10px 0 0}
 <div class="pickv" id="pickv"><div class="pick" id="pick" role="dialog" aria-label="무엇을 볼까요">
   <button type="button" id="pickMap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.500l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.500M15 6.500V20"/></svg><span><b>시장 지도</b> <small>(트레이딩뷰)</small></span></button>
   <button type="button" id="pickCake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18v-3.600H3zM4.500 17.400v-3.600h15v3.600M6 13.800v-3.600h12v3.600M7.500 10.200V6.600h9v3.600M9 6.600V3h6v3.600"/></svg><span><b>AI 5단 케이크</b> <small>(feat. 젠슨 황)</small></span></button>
+  <button type="button" id="pickRet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4v16h17M7 15l4-4.5 3 2.500 5.500-7M15.500 6h4v4"/></svg><span><b>지수 수익률</b> <small>(최대 30년)</small></span></button>
 </div></div>
+<div class="mapov retov" id="retov" role="dialog" aria-label="지수 수익률">
+  <div class="maph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4v16h17M7 15l4-4.5 3 2.500 5.500-7M15.500 6h4v4"/></svg><b>지수 수익률</b><span></span><button id="retClose" type="button">닫기</button></div>
+  <div class="cakeb" id="retb"></div>
+</div>
 <div class="mapov cakeov" id="cakeov" role="dialog" aria-label="AI 5단 케이크">
   <div class="maph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18v-3.600H3zM4.500 17.400v-3.600h15v3.600M6 13.800v-3.600h12v3.600M7.500 10.200V6.600h9v3.600M9 6.600V3h6v3.600"/></svg><b>AI 5단 케이크</b><span></span><button id="cakeClose" type="button">닫기</button></div>
   <div class="cakeb" id="cakeb"></div>
@@ -2337,6 +2347,7 @@ window.addEventListener("popstate",function(){
   if(n==="map"){ rawCloseMap(); return; }
   if(n==="pick"){ rawClosePick(); return; }
   if(n==="cake"){ rawCloseCake(); return; }
+  if(n==="ret"){ rawCloseRet(); return; }
   closeDlg(); if(n==="drop") rawCloseDrop(); else rawCloseSettings();
 });
 /* 시장 지도: TradingView 무료 히트맵 위젯을 앱 안에 열어요 (처음 열 때 불러오고, 테마가 바뀌면 다시 만들어요) */
@@ -2383,6 +2394,16 @@ function openCake(){
 }
 function rawCloseCake(){ document.getElementById("cakeov").classList.remove("on"); document.getElementById("cakeb").innerHTML=""; }
 function closeCake(){ rawCloseCake(); leaveOv("cake"); }
+/* 지수 수익률: 열 때마다 새로 만들고, 앱의 밝게/어둡게를 따라가요 */
+function openRet(){
+  pushOv("ret");
+  var ov=document.getElementById("retov"); ov.classList.toggle("dark",isDarkNow());
+  var f=document.createElement("iframe"); f.title="지수 수익률"; f.src="returns.html";
+  var box=document.getElementById("retb"); box.innerHTML=""; box.appendChild(f);
+  ov.classList.add("on");
+}
+function rawCloseRet(){ document.getElementById("retov").classList.remove("on"); document.getElementById("retb").innerHTML=""; }
+function closeRet(){ rawCloseRet(); leaveOv("ret"); }
 function openSettings(){
   pushOv("settings");
   document.getElementById("sheet").innerHTML=settingsHtml(); initDial(); updateSyncUi();
@@ -2762,6 +2783,8 @@ function init(){
   document.getElementById("pickMap").onclick=function(){ choose("map",openMap); };
   document.getElementById("pickCake").onclick=function(){ choose("cake",openCake); };
   document.getElementById("cakeClose").onclick=closeCake;
+  document.getElementById("pickRet").onclick=function(){ choose("ret",openRet); };
+  document.getElementById("retClose").onclick=closeRet;
   document.getElementById("mapClose").onclick=closeMap;
   document.getElementById("mapt").addEventListener("click",function(e){
     var b=e.target.closest("[data-ms]"); if(!b) return;
@@ -2789,7 +2812,7 @@ function init(){
     var pick = exact ? exact.sym : (Q.items[0] ? Q.items[0].sym : Q.direct);
     if(pick) addTicker(pick);
   });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeDlg(); closeSettings(); closeDrop(); closeMap(); closePick(); closeCake(); } });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeDlg(); closeSettings(); closeDrop(); closeMap(); closePick(); closeCake(); closeRet(); } });
 
   S.tickers.forEach(function(s){ loading[s]=true; });
   render();
