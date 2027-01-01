@@ -67,14 +67,15 @@ const RANGES=[30,20,15,10]; let N=30;
 const $=i=>document.getElementById(i), col=i=>`var(--s${i+1})`;
 
 // 월말 값(배당 반영): {월번호: 값}, 월번호 = 연*12+월
+// 야후의 월간 시각은 "그 달 1일 0시(뉴욕)"라 UTC 날짜를 그대로 써요. 지금의 시차를 빼면 서머타임 달이 앞달로 밀려요.
 async function monthly(sym){
   const y="https://query1.finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(sym)+"?period1="+Date.UTC(FIRST-2,11,1)/1000+"&period2="+(Math.floor(Date.now()/1000)+86400)+"&interval=1mo";
   const ac=new AbortController(), to=setTimeout(()=>ac.abort(),20000);
   try{
     const r=await fetch(API+"/y?u="+encodeURIComponent(y),{signal:ac.signal}); if(!r.ok) throw new Error(r.status);
-    const res=(await r.json()).chart.result[0], off=res.meta&&res.meta.gmtoffset||0;
+    const res=(await r.json()).chart.result[0];
     const a=(res.indicators.adjclose&&res.indicators.adjclose[0].adjclose)||res.indicators.quote[0].close, m={};
-    res.timestamp.forEach((ts,i)=>{ if(a[i]>0){const d=new Date((ts+off)*1000); m[d.getUTCFullYear()*12+d.getUTCMonth()]=a[i]} });
+    res.timestamp.forEach((ts,i)=>{ if(a[i]>0){const d=new Date(ts*1000); m[d.getUTCFullYear()*12+d.getUTCMonth()]=a[i]} });
     return m;
   } finally{clearTimeout(to)}
 }
@@ -138,7 +139,7 @@ async function load(){
     D=await Promise.all(S.map(async s=>build(await monthly(s.t), s.ix?await monthly(s.ix):null)));
     if(D.some(d=>d.year[END]==null)) throw new Error("short");
     $("msg").hidden=true;$("view").hidden=false;draw();
-  }catch(e){ D=[]; $("msg").innerHTML="기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.<button type=\"button\" onclick=\"load()\">다시 불러오기</button>"; }
+  }catch(e){ D=[]; $("msg").innerHTML="기록을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.<br><small>원인 코드: "+String(e.message||e.name).replace(/[<>&]/g,"").slice(0,40)+"</small><br><button type=\"button\" onclick=\"load()\">다시 불러오기</button>"; }
 }
 load();
 </script></body></html>
