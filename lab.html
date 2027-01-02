@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>투자 자료</title>
+<link rel="stylesheet" href="lab.css?1"></head><body><main>
+<div class="seg" id="a" role="group" aria-label="대상" hidden></div>
+<div class="seg" id="b" role="group" aria-label="기간" hidden></div>
+<div id="top"></div>
+<div id="msg" role="status">기록을 불러오는 중이에요…</div>
+<div id="view" hidden></div>
+</main>
+<script src="lab.js?1"></script>
+<script>
+const V=$("view"), Y1=new Date().getFullYear()-1, D0=s=>Math.floor(Date.parse(s)/864e5), YR=365.25;
+const box=(l)=>`<div class="box"><div id="read"></div><svg id="ch" role="img" aria-label="${l}"></svg></div>`;
+const tail='<p>과거 기록이 앞으로도 똑같이 되풀이된다는 뜻은 아니에요. 출처: 야후 파이낸스.</p>';
+const key=c=>`<span class="key" style="background:${c}"></span>`;
+const on=(id,list,cur,fn)=>{ $(id).hidden=false; seg(id,list,cur,fn) };
+let turn=0;   // 늦게 도착한 예전 요청이 새 화면을 덮지 않게 해요
+async function run(get,draw){ const me=++turn; busy(); try{ const d=await get(); if(me!==turn) return; ready(); draw(d) }catch(e){ if(me===turn) fail(e,()=>run(get,draw)) } }
+
+/* ① 역대 하락장 비교 */
+function crash(){
+  let sym="^GSPC", yrs="3", D=null;
+  const W=[["닷컴 버블","2000-01-01","2000-12-31","2003-12-31"],["금융위기","2007-06-01","2007-12-31","2009-12-31"],["코로나","2020-01-01","2020-03-31","2020-12-31"],["금리 인상","2021-11-01","2022-01-31","2023-06-30"],["관세 충격","2024-12-01","2025-03-31","2025-12-31"]];
+  const find=(d,i0,i1,iz)=>{ let p=i0; for(let i=i0;i<=i1;i++) if(d.c[i]>d.c[p]) p=i; let b=p; for(let i=p;i<=iz;i++) if(d.c[i]<d.c[b]) b=i;
+    let r=b; while(r<d.c.length&&d.c[r]<d.c[p]) r++; return {p,b,r:r<d.c.length?r:null,dd:d.c[b]/d.c[p]-1} };
+  const calc=d=>{
+    const at=(s,end)=>{const k=D0(s); let i=d.t.findIndex(t=>t>=k); if(i<0) return d.t.length-1; return end&&d.t[i]>k?i-1:i};
+    const L=W.map(([n,a,b,z],i)=>({n,c:col(i),...find(d,at(a),at(b,1),at(z,1))}));
+    let p=0; d.c.forEach((v,i)=>{if(v>=d.c[p]) p=i}); const now={n:"지금",c:"var(--ink)",p,...(x=>({b:x.b,dd:x.dd}))(find(d,p,p,d.c.length-1)),r:null,cur:d.c[d.c.length-1]/d.c[p]-1};
+    // 2026년부터 20% 넘게 빠졌다가 회복한 하락은 저절로 목록에 더해요
+    for(let i=at("2026-01-01"),q=i;i<d.c.length&&i<=p;i++) if(d.c[i]>=d.c[q]){ if(i-q>1){const e=find(d,q,q,i); if(e.dd<=-.2) L.push({n:new Date(d.t[q]*864e5).getUTCFullYear()+"년 하락",c:"var(--mut)",...e})} q=i }
+    return {d,L,now};
+  };
+  const draw=()=>{
+    const {d,L,now}=D, last=d.t.length-1, len=e=>d.t[e.r==null?last:e.r]-d.t[e.p], full=Math.max(...L.map(len));
+    const X=yrs==="all"?full:+yrs*YR, lim=Math.min(...L.map(e=>e.dd),now.dd);
+    const line=e=>{ const out=[],to=e.r==null?last:e.r, step=X/320; let k=null,m=0; for(let i=e.p;i<=to;i++){ const x=d.t[i]-d.t[e.p]; if(x>X) break; const v=d.c[i]/d.c[e.p]-1, s=Math.floor(x/step); if(s!==k){out.push([x,v]);k=s} else if(v<out[out.length-1][1]&&out.length>1) out[out.length-1]=[x,v]; else if(i===to) out.push([x,v]) } return out };
+    const all=[...L,now], ser=all.map(e=>({n:e.n,c:e.c,p:line(e),w:e===now?3:2,dot:e===now})), name=sym==="^GSPC"?"S&P 500":"나스닥 100";
+    const maxT=Math.max(...all.map(len));
+    V.innerHTML=`<div class="now">${now.cur>-.0005?`<strong>지금 ${name}은 사상 최고 종가예요.</strong>`:`<strong>지금 ${name}은 고점에서 ${pct(now.cur)}</strong><br>${dstr(d.t[now.p])} 고점 뒤 ${span(d.t[last]-d.t[now.p])}째, 그사이 가장 깊었을 때는 ${pct(now.dd)}였어요.`}</div>
+    <div class="seg" id="c" role="group" aria-label="볼 기간"></div>
+    <h2>고점에서 얼마나, 얼마 동안 빠졌나</h2>${box("고점 뒤 지난 시간에 따른 하락률 비교. 값은 아래 목록에도 있어요.")}
+    <p>모든 하락장의 고점을 왼쪽 위에 맞춰 겹쳤어요. 그래프를 누르면 그 시점의 하락률이 나와요. 굵은 선이 지금이에요.</p>
+    <h2>떨어진 시간과 되찾은 시간</h2><div class="rows">${L.map(e=>{const a=d.t[e.b]-d.t[e.p], r=e.r==null?null:d.t[e.r]-d.t[e.b];
+      return `<div class="row"><div class="top">${key(e.c)}<b>${e.n}</b><small>${dstr(d.t[e.p])} 고점</small><strong>${pct(e.dd,0)}</strong></div>
+      <div class="bar"><i style="width:${a/maxT*100}%;background:${e.c}"></i><i style="width:${(r==null?d.t[last]-d.t[e.b]:r)/maxT*100}%;background:${e.c};opacity:.35"></i></div>
+      <div class="sub"><span>바닥까지 <b>${span(a)}</b></span><span>되찾기까지 <b>${r==null?"아직":span(r)}</b></span>${r==null?"":`<span>합쳐서 <b>${span(a+r)}</b></span>`}</div></div>`}).join("")}</div>
+    <p>막대의 진한 부분은 고점에서 바닥까지, 옅은 부분은 바닥에서 고점을 되찾을 때까지 걸린 시간이에요. 배당을 뺀 지수의 종가로 계산했어요.</p>${tail}`;
+    seg("c",[["1","1년"],["3","3년"],["all","끝까지"]],yrs,v=>{yrs=v;draw()});
+    const lo=Math.floor(lim*10-.3)/10, yt=[0,-.2,-.4,-.6,-.8].filter(v=>v>=lo), stp=X>4000?3:X>1500?2:X>500?1:.25, xt=[]; for(let y=stp;y*YR<=X*1.001;y+=stp) xt.push([y*YR,stp<1?Math.round(y*12)+"개월":y+"년"]);
+    lines($("ch"),ser,{x:[0,X],y:[lo,.02],yt,yf:v=>v?pct(v,0):"0%",xt,r:12,noEnd:true,at:X*.25,read:x=>{
+      $("read").innerHTML=`<b>고점 뒤 ${span(Math.max(1,x))}</b>`+ser.map(s=>{const z=s.p[s.p.length-1]; if(!s.p.length||x>z[0]+X/300) return s.n==="지금"?"":`<span>${key(s.c)}${s.n} 회복</span>`; const q=s.p.reduce((a,b)=>Math.abs(b[0]-x)<Math.abs(a[0]-x)?b:a); return `<span>${key(s.c)}${s.n} ${pct(q[1],0)}</span>`}).join(""); return x }});
+  };
+  const go=()=>run(async()=>calc(await daily(sym,1998)),x=>{D=x;draw()});
+  on("a",[["^GSPC","S&P 500"],["^NDX","나스닥 100"]],sym,v=>{sym=v;go()}); go();
+}
+
+/* ② 오래 들고 있으면 이길 확률 */
+function hold(){
+  let sym="^GSPC";
+  const go=()=>run(async()=>toMonths(await daily(sym,sym==="^GSPC"?1950:1985)),m=>{
+    const ks=Object.keys(m).map(Number).sort((a,b)=>a-b), k0=ks[0], k1=ks[ks.length-1], name=sym==="^GSPC"?"S&P 500":"나스닥 100";
+    const R=[[1,"1개월"],[12,"1년"],[36,"3년"],[60,"5년"],[120,"10년"],[180,"15년"],[240,"20년"]].map(([n,t])=>{ const a=[]; for(let k=k0;k+n<=k1;k++) if(m[k]&&m[k+n]) a.push([m[k+n]/m[k],k]); a.sort((x,y)=>x[0]-y[0]);
+      const y=g=>n>12?Math.pow(g,12/n)-1:g-1; return a.length?{t,n,win:a.filter(x=>x[0]>1).length/a.length,lo:y(a[0][0]),lk:a[0][1],mid:y(a[a.length>>1][0]),hi:y(a[a.length-1][0]),c:a.length}:null }).filter(Boolean);
+    const y10=R.find(r=>r.n===120), y1=R.find(r=>r.n===12), P=x=>x>=1?"100%":x>.995?"99%":Math.round(x*100)+"%";
+    V.innerHTML=`<div class="now"><strong>1년 뒤 플러스 ${P(y1.win)}${y10?`, 10년 뒤 플러스 ${P(y10.win)}`:""}</strong><br>${Math.floor(k0/12)}년부터 아무 달에나 ${name}을 사서 그대로 들고 있었을 때예요.</div>
+    <div class="rows">${R.map(r=>`<div class="row"><div class="top"><b>${r.t} 보유</b><small>${r.c.toLocaleString("ko-KR")}번 중</small><strong>${P(r.win)}</strong></div>
+      <div class="bar track"><i style="width:${r.win*100}%;background:var(--s1)"></i></div>
+      <div class="sub"><span>최악 <b>${pct(r.lo)}</b></span><span>보통 <b>${pct(r.mid)}</b></span><span>최고 <b>${pct(r.hi)}</b></span></div>
+      <div class="sub"><span>최악은 ${Math.floor(r.lk/12)}년 ${r.lk%12+1}월 말에 산 경우</span></div></div>`).join("")}</div>
+    <p>큰 숫자는 플러스로 끝난 비율이에요. 3년부터는 최악·보통·최고가 <b>1년 평균(복리)</b>이고, 1개월과 1년은 그 기간의 수익률이에요. ‘보통’은 순서대로 세웠을 때 한가운데 값이에요.</p>
+    <p>월말 지수로 계산했고 배당은 뺐어요. 배당을 더하면 실제 결과는 이보다 좋아요. 반대로 물가가 오른 것도 빼지 않았어요. 기간이 길수록 서로 겹치는 구간이 많아서, 100%라도 ‘반드시’라는 뜻은 아니에요.</p>${tail}`;
+  });
+  on("a",[["^GSPC","S&P 500"],["^NDX","나스닥 100"]],sym,v=>{sym=v;go()}); go();
+}
+
+/* ③ 최고의 며칠을 놓치면 */
+function miss(){
+  let sym="SPY", n=20;
+  const go=()=>run(()=>daily(sym,Y1-31),d=>{
+    const a=D0(`${Y1-n+1}-01-01`), z=D0(`${Y1+1}-01-01`), r=[]; let hi=0, first=null;
+    for(let i=0;i<d.t.length&&d.t[i]<z;i++){ if(i&&d.t[i]>=a){ if(first==null) first=i-1; r.push({t:d.t[i],g:d.c[i]/d.c[i-1],dd:d.c[i-1]/hi-1}) } hi=Math.max(hi,d.c[i]) }
+    const years=(r[r.length-1].t-d.t[first])/YR, s=[...r].sort((x,y)=>y.g-x.g), all=r.reduce((p,x)=>p*x.g,1), cut=k=>s.slice(0,k).reduce((p,x)=>p/x.g,all), bad=s.slice(-10).reduce((p,x)=>p/x.g,all);
+    const B=[["끝까지 보유",all,1],["최고의 10일을 놓침",cut(10)],["최고의 20일을 놓침",cut(20)],["최고의 30일을 놓침",cut(30)],["최고의 50일을 놓침",cut(50)]], mx=Math.max(all,bad), deep=s.slice(0,10).filter(x=>x.dd<=-.1).length;
+    const row=([t,g,main],c)=>`<div class="row"><div class="top"><b>${t}</b><strong>${won(g*1000)}</strong></div><div class="bar track"><i style="width:${g/mx*100}%;background:${c}"></i></div><div class="sub"><span>1년 평균 <b>${pct(Math.pow(g,1/years)-1)}</b></span><span>${g<1?"원금보다 적어요":"원금의 "+times(g)+"배"}</span></div></div>`;
+    V.innerHTML=`<p>${dstr(r[0].t)}부터 ${Y1}년 말까지, 거래일 ${r.length.toLocaleString("ko-KR")}일</p>
+    <div class="now"><strong>10일만 놓쳐도 결과가 ${Math.round((1-cut(10)/all)*100)}% 줄어요</strong><br>가장 많이 오른 10일 가운데 ${deep}일은 이미 고점에서 10% 넘게 빠져 있던 때였어요.</div>
+    <h2>1,000만 원을 넣었다면</h2><div class="rows">${B.map(b=>row(b,b[2]?"var(--s1)":"var(--s2)")).join("")}${row(["최악의 10일을 피함",bad],"var(--s3)")}</div>
+    <p>마지막 줄은 반대의 경우예요. 최악의 날만 피하면 훨씬 좋지만, 크게 오른 날과 크게 내린 날은 대개 붙어 있어서 골라서 피하기는 어려워요.</p>
+    <h2>가장 많이 오른 10일</h2><table class="grid3"><thead><tr><th scope="col">날짜</th><th scope="col">그날 상승</th><th scope="col">전날 위치</th></tr></thead><tbody>${s.slice(0,10).map(x=>`<tr><td>${dstr(x.t)}</td><td>${pct(x.g-1)}</td><td>고점 ${x.dd>-.0005?"":pct(x.dd,0)}</td></tr>`).join("")}</tbody></table>
+    <p>‘전날 위치’는 오르기 바로 전날, 그때까지의 고점에서 얼마나 내려와 있었는지예요. 배당을 다시 투자한 달러 기준이고 환율·세금·수수료는 뺐어요.</p>${tail}`;
+  });
+  on("a",[["SPY","S&P 500 (SPY)"],["QQQ","나스닥 100 (QQQ)"]],sym,v=>{sym=v;go()});
+  on("b",[30,20,10].map(y=>[y,y+"년"]),n,v=>{n=+v;go()}); go();
+}
+
+/* ④ 적립식 계산기 */
+function dca(){
+  let amt=50, yrs=15, mine=null, me=0;
+  const S=[["SPY","S&P 500"],["QQQ","나스닥 100"],["SOXX","반도체"],["SCHD","미국 배당주"]].map(([t,n],i)=>({t,n,c:col(i)})); let M=null, fx=null;
+  $("top").innerHTML=`<div class="form"><label><span>매달 넣는 돈</span><input id="amt" type="text" inputmode="numeric" value="50" aria-label="매달 넣는 돈, 만 원">만 원</label>
+    <label><span>기간 <b id="yl">15년</b></span><input id="yr" type="range" min="1" max="20" value="15"></label>
+    <label><span>종목 더하기</span><input id="tk" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="예: NVDA"><button id="add" type="button">넣기</button></label><div id="er" class="err" hidden></div></div>`;
+  const calc=(m,cur)=>{ const ks=Object.keys(m).map(Number), f=k=>cur==="KRW"?1:fx[k], e=Math.max(...ks.filter(k=>f(k))), from=e-yrs*12; let sh=0,inp=0; const p=[], flow=[];
+    for(let k=from;k<e;k++){ if(m[k]&&f(k)){ sh+=amt/(m[k]*f(k)); inp+=amt; flow.push(k) } if(sh&&m[k+1]&&f(k+1)) p.push([k+1,sh*m[k+1]*f(k+1),inp]) }
+    if(!p.length) return null; const val=p[p.length-1][1]; let lo=-.5,hi=.5; for(let i=0;i<60;i++){ const q=(lo+hi)/2; flow.reduce((s,k)=>s+amt*Math.pow(1+q,e-k),0)<val?lo=q:hi=q }
+    return {p,inp,val,irr:Math.pow(1+lo,12)-1,n:flow.length,from,e} };
+  const draw=()=>{
+    const L=(mine?[...S,mine]:S).map(s=>({...s,r:calc(M[s.t],M[s.t].info.cur)})), ok=L.filter(s=>s.r), e=Math.max(...ok.map(s=>s.r.e)), f=e-yrs*12, mx=Math.max(...ok.flatMap(s=>s.r.p.map(p=>p[1])),amt*yrs*12);
+    V.innerHTML=`<div class="now">매달 <strong>${won(amt)}</strong>씩 ${yrs}년이면 넣은 돈은 모두 <strong>${won(amt*yrs*12)}</strong></div>
+    <div class="rows">${L.map(s=>{const r=s.r, short=r&&r.n<yrs*12; return `<div class="row"><div class="top">${key(s.c)}<b>${esc(s.t)}</b><small>${esc(s.n)}</small><strong>${r?won(r.val):"기록 없음"}</strong></div>${r?`<div class="bar track"><i style="width:${r.val/mx*100}%;background:${s.c}"></i></div><div class="sub"><span>번 돈 <b>${r.val<r.inp?"−":""}${won(Math.abs(r.val-r.inp))}</b></span><span>${times(r.val/r.inp)}배</span><span>1년 평균 <b>${pct(r.irr)}</b></span></div>${short?`<div class="sub"><span>상장이 늦어 ${span(r.n*30.44)}치만 넣었어요 (넣은 돈 ${won(r.inp)})</span></div>`:""}`:""}</div>`}).join("")}</div>
+    ${mine?`<div class="chips"><button type="button" id="rm">${esc(mine.t)} 빼기</button></div>`:""}
+    <h2>돈이 불어난 길</h2>${box("적립식 평가액이 자란 과정. 마지막 값은 위 목록에 있어요.")}
+    <p>점선이 넣은 돈이에요. 점선 아래로 내려간 때가 손실이던 시기예요.</p>
+    <p>매달 말 값으로 사고, 배당은 다시 투자하고, 원/달러 환율은 그달 값을 썼어요. 미국 종목의 세금(양도세·배당세)과 수수료는 뺐으니 실제로는 이보다 적어요.</p>${tail}`;
+    if(mine) $("rm").onclick=()=>{mine=null;draw()};
+    const unit=mx>=10000?10000:1, t=(x=>{const b=Math.pow(10,Math.floor(Math.log10(x))); return [1,2,5,10].map(k=>k*b).find(k=>x/k<=4.5)})(mx*1.05), yt=[]; for(let v=0;v<=mx*1.05;v+=t) yt.push(v);
+    const xt=[], st=yrs>12?5:yrs>5?3:yrs>2?1:.5; for(let k=e;k>=f;k-=st*12) xt.push([k,st<1?`${Math.floor(k/12)%100}.${k%12+1}`:Math.floor(k/12)]);
+    lines($("ch"),[{n:"원금",c:"var(--mut)",dash:1,p:[[f,0],[e,amt*yrs*12]]},...ok.map(s=>({n:s.t,c:s.c,p:s.r.p}))],{x:[f,e],y:[0,mx*1.05],yt,yf:v=>v?(unit>1?+(v/10000).toFixed(1)+"억":v.toLocaleString("ko-KR")+"만"):"0",xt,l:42,read:x=>{ x=Math.round(x);
+      $("read").innerHTML=`<b>${Math.floor(x/12)}년 ${x%12+1}월 말</b>`+ok.map(s=>{const p=s.r.p.find(p=>p[0]===x); return p?`<span>${key(s.c)}${esc(s.t)} ${won(p[1])}</span>`:""}).join(""); return x }});
+  };
+  const upd=()=>{ if(M){ try{draw()}catch(e){fail(e,upd)} } };
+  $("amt").oninput=()=>{const v=parseInt($("amt").value.replace(/\D/g,""),10); if(v>0&&v<=100000){amt=v;upd()}};
+  $("yr").oninput=()=>{yrs=+$("yr").value;$("yl").textContent=yrs+"년";upd()};
+  const say=t=>{$("er").hidden=!t;$("er").textContent=t||""};
+  const add=async()=>{ let t=$("tk").value.trim().toUpperCase().replace(/^(\d{6})$/,"$1.KS"); if(!t||!M) return; say(""); if([...S,mine].some(s=>s&&s.t===t)){say("이미 있는 종목이에요.");return}
+    $("add").disabled=true; $("add").textContent="찾는 중"; try{ const m=await monthly(t,Y1-21); if(!/^(USD|KRW)$/.test(m.info.cur)) say("달러나 원화로 거래되는 종목만 계산할 수 있어요."); else { M[t]=m; mine={t,n:m.info.name,c:col(4)}; $("tk").value=""; $("tk").blur(); draw() } }catch(e){ say(`${t}의 기록을 찾지 못했어요. 티커를 확인해 주세요.`) } $("add").disabled=false; $("add").textContent="넣기" };
+  $("add").onclick=add; $("tk").onkeydown=e=>{if(e.key==="Enter") add()};
+  run(async()=>{ const r=await Promise.all(["KRW=X",...S.map(s=>s.t)].map(t=>monthly(t,Math.max(2003,Y1-21)))); return r },r=>{ fx=r[0]; M={}; S.forEach((s,i)=>M[s.t]=r[i+1]); draw() });
+}
+
+/* ⑤ 레버리지의 진짜 성적 */
+function lev(){
+  let mode="real";
+  const T=[["QQQ","1배"],["QLD","2배"],["TQQQ","3배"]];
+  const go=()=>run(async()=>{
+    if(mode==="real"){ const r=await Promise.all(T.map(x=>daily(x[0],2009))), maps=r.map(d=>new Map(d.t.map((t,i)=>[t,d.c[i]]))), t=r[2].t.filter(k=>maps.every(m=>m.has(k))); return {t,v:maps.map(m=>t.map(k=>m.get(k)/m.get(t[0])))} }
+    const d=await daily("^NDX",1999), i0=d.t.findIndex(t=>t>=D0("2000-01-01"))-1, t=d.t.slice(i0), v=[1,2,3].map(L=>{let g=1; return t.map((_,j)=>{ if(j){const q=d.c[i0+j]/d.c[i0+j-1]-1; g*=Math.max(1e-6,1+L*q-(L>1?.0095/252:0))} return g })}); return {t,v};
+  },({t,v})=>{
+    const sim=mode!=="real", last=t.length-1, yrs=(t[last]-t[0])/YR, N=sim?["1배","2배","3배"]:T.map(x=>x[0]);
+    const st=v.map(a=>{ let p=0,dd=0,lg=0,open=false; for(let i=0;i<=last;i++){ if(a[i]>=a[p]){ if(t[i]-t[p]>lg&&i-p>1){lg=t[i]-t[p];open=false} p=i } dd=Math.min(dd,a[i]/a[p]-1) } if(t[last]-t[p]>lg){lg=t[last]-t[p];open=true} return {g:a[last],cagr:Math.pow(a[last],1/yrs)-1,dd,lg,open,now:a[last]/a[p]-1} });
+    const R=[["1년 평균",s=>pct(s.cagr)],["누적",s=>times(s.g)+"배"],["최대 하락",s=>pct(s.dd)],["가장 긴 회복",s=>span(s.lg)+(s.open?"째":"")],["지금 고점 대비",s=>s.now>-.0005?"고점":pct(s.now)]];
+    V.innerHTML=`<p>${dstr(t[0])}부터 ${dstr(t[last])}까지${sim?" (실제 상품이 아니라 계산으로 만든 값)":""}</p>
+    <table class="grid3"><thead><tr><th scope="col"></th>${N.map((n,i)=>`<th scope="col">${key(col(i))} ${n}${sim?"":`<br><small>${T[i][1]}</small>`}</th>`).join("")}</tr></thead><tbody>${R.map(([n,f])=>`<tr><td>${n}</td>${st.map(s=>`<td>${f(s)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+    <h2>처음 넣은 돈이 몇 배가 됐을까</h2>${box("배수별 누적 성장 비교. 마지막 값은 위 표에 있어요.")}<p>세로축은 로그 눈금이에요. 그래프를 누르면 그때 값이 나와요.</p>
+    <div class="now"><strong>오르내리기만 해도 닳아요</strong><br>10% 내렸다가 10% 오르면 1배는 −1%, 2배는 −4%, 3배는 −9%예요. 하루 등락을 배로 따라가기 때문에 출렁일수록 손해가 쌓여요.</div>
+    <p>${sim?"나스닥 100의 하루 등락에 배수를 곱하고 2배·3배는 연 0.95% 보수만 뺐어요. 돈을 빌리는 이자는 빼지 않아서 실제 상품이었다면 이보다 나빴을 가능성이 커요. 배당도 뺐어요.":"TQQQ가 나온 2010년 2월부터의 실제 기록이에요. 이 기간에는 닷컴 버블이나 금융위기 같은 긴 하락장이 없어서 레버리지에 유리했어요. 위의 ‘2000년부터 가정’도 꼭 함께 보세요."} ‘가장 긴 회복’은 고점을 되찾기까지 가장 오래 걸린 시간이고, ‘째’가 붙으면 아직 되찾지 못한 거예요.</p>${tail}`;
+    const stp=Math.max(1,Math.floor(last/320)), ix=[]; for(let i=0;i<last;i+=stp) ix.push(i); ix.push(last);
+    const ser=v.map((a,i)=>({n:sim?N[i]:N[i],c:col(i),p:ix.map(j=>[t[j],a[j]])})), A=ser.flatMap(s=>s.p.map(p=>p[1])), lo=Math.min(...A)*.85, hi=Math.max(...A)*1.15, y0=new Date(t[0]*864e5).getUTCFullYear(), xt=[]; for(let y=Math.ceil(y0/5)*5+(y0%5?0:5);D0(y+"-01-01")<t[last];y+=5) xt.push([D0(y+"-01-01"),y]);
+    lines($("ch"),ser,{x:[t[0],t[last]],y:[lo,hi],log:1,yt:ticks(lo,hi),yf:x=>x.toLocaleString("ko-KR")+"배",xt,l:42,read:x=>{ const j=ix.reduce((a,b)=>Math.abs(t[b]-x)<Math.abs(t[a]-x)?b:a); $("read").innerHTML=`<b>${dstr(t[j])}</b>`+v.map((a,i)=>`<span>${key(col(i))}${N[i]} ${times(a[j])}배</span>`).join(""); return t[j] }});
+  });
+  on("a",[["real","실제 기록"],["sim","2000년부터 가정"]],mode,v=>{mode=v;go()}); go();
+}
+
+/* ⑥ 업종별 순위표 */
+function sector(){
+  const S=[["SPY","시장 평균"],["XLK","기술"],["XLC","통신"],["XLY","소비재"],["XLF","금융"],["XLV","헬스케어"],["XLI","산업재"],["XLP","생필품"],["XLE","에너지"],["XLU","유틸리티"],["XLB","소재"],["XLRE","부동산"]]; let n=10, pick="SPY";
+  const go=()=>run(async()=>{ const m=await Promise.all(S.map(s=>monthly(s[0],1998))); return m.map(x=>{const y={}; for(let k=1999;k<=Y1;k++){const a=x[k*12-1],b=x[k*12+11]; if(a&&b) y[k]=b/a-1} return y}) },Y=>{
+    const draw=()=>{
+      const ys=[]; for(let y=Y1;y>Y1-n&&y>=1999;y--) ys.push(y);
+      const C=ys.map(y=>S.map((s,i)=>({t:s[0],n:s[1],r:Y[i][y]})).filter(x=>x.r!=null).sort((a,b)=>b.r-a.r)), H=Math.max(...C.map(c=>c.length));
+      const sx=S.findIndex(s=>s[0]===pick), have=ys.filter(y=>Y[sx][y]!=null), rk=C.map(c=>[c.findIndex(x=>x.t===pick),c.length]).filter(x=>x[0]>=0), g=have.reduce((p,y)=>p*(1+Y[sx][y]),1), beat=have.filter(y=>Y[sx][y]>Y[0][y]).length;
+      V.innerHTML=`<div class="chips" role="group" aria-label="따라갈 업종">${S.map(s=>`<button type="button" data-t="${s[0]}" aria-pressed="${s[0]===pick}">${s[1]}</button>`).join("")}</div>
+      <div class="now"><strong>${S[sx][1]} <small>(${pick})</small></strong><br>${have.length}년 동안 1년 평균 <b>${pct(Math.pow(g,1/have.length)-1)}</b>${pick==="SPY"?". S&P 500 전체를 담은 값이라 기준선으로 보세요.":`<br>1등 ${rk.filter(x=>x[0]===0).length}번, 꼴찌 ${rk.filter(x=>x[0]===x[1]-1).length}번, 시장 평균을 이긴 해 ${beat}번`}</div>
+      <div class="wide pick"><table><thead><tr><th scope="col" style="white-space:nowrap">등수</th>${ys.map(y=>`<th scope="col">${y}</th>`).join("")}</tr></thead><tbody>${Array.from({length:H},(_,i)=>`<tr><td>${i+1}</td>${C.map(c=>{const x=c[i]; return x?`<td data-t="${x.t}" class="${x.t===pick?"on":""}" style="background:rgba(var(--${x.r<0?"dn":"up"}),${(.1+Math.min(Math.abs(x.r),.5)*.9).toFixed(2)})">${x.n}<small>${pct(x.r,0)}</small></td>`:"<td style=\"background:none\"></td>"}).join("")}</tr>`).join("")}</tbody></table></div>
+      <p>위가 그해 1등이에요. 표를 옆으로 밀면 지난 해가 나오고, 칸이나 위의 업종을 누르면 그 업종만 따라가요.</p>
+      <p>미국 업종 ETF(기술 XLK, 금융 XLF 등)에 배당을 다시 투자한 달러 기준이에요. 부동산(XLRE)은 2016년, 통신(XLC)은 2019년부터 있어요. 통신이 생기기 전 구글·메타는 기술에 들어 있었어요.</p>${tail}`;
+      const w=V.querySelector(".wide"); V.onclick=e=>{const b=e.target.closest("[data-t]"); if(b){ const x=V.querySelector(".wide").scrollLeft; pick=b.dataset.t; draw(); V.querySelector(".wide").scrollLeft=x }};
+    }; re=draw; draw();
+  }); let re=null;
+  on("b",[[10,"10년"],[20,"20년"],[99,"전체"]],n,v=>{n=+v; if(re) re()}); go();
+}
+({crash,hold,miss,dca,lev,sector}[Q.get("v")]||crash)();
+</script></body></html>

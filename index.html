@@ -120,8 +120,10 @@ button{cursor:pointer}
 .gear svg{width:20px;height:20px}
 .pickv{position:fixed;inset:0;z-index:54;display:none;background:rgba(0,0,0,.38)}
 .pickv.on{display:block}
-.pick{position:absolute;width:min(300px,calc(100vw - 24px));padding:6px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.35)}
-.pick button{display:flex;align-items:center;gap:13px;width:100%;min-height:52px;padding:8px 12px;border:0;border-radius:13px;background:none;color:var(--text);font:inherit;text-align:left}
+.pick h3{margin:8px 12px 2px;font-size:12px;font-weight:600;color:var(--muted)}
+.pick h3:first-child{margin-top:4px}
+.pick{max-height:calc(100dvh - 84px);overflow-y:auto;overscroll-behavior:contain;position:absolute;width:min(300px,calc(100vw - 24px));padding:6px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.pick button{display:flex;align-items:center;gap:13px;width:100%;min-height:46px;padding:6px 12px;border:0;border-radius:13px;background:none;color:var(--text);font:inherit;text-align:left}
 .pick button:active{background:var(--surface2)}
 .pick svg{flex:none;width:24px;height:24px}
 .pick span{white-space:nowrap}
@@ -602,7 +604,7 @@ details.legend p{margin:10px 0 0}
   <header class="head">
     <div class="hl"><h1 class="title"><span class="logo" aria-hidden="true"><img src="icon-192.png" alt=""></span>MDD</h1><div class="src" id="srcInfo"><b><span id="srcName"></span><svg id="srcSpin" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></b><span id="srcDate"></span></div></div>
     <div class="hbtns">
-      <button class="gear" id="viewBtn" type="button" aria-label="시장 지도와 AI 5단 케이크 보기" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/></svg></button>
+      <button class="gear" id="viewBtn" type="button" aria-label="지도, 수익률, 하락장 등 투자 자료 보기" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/></svg></button>
       <button class="gear" id="plusBtn" aria-label="종목 추가">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       </button>
@@ -650,12 +652,23 @@ details.legend p{margin:10px 0 0}
   <div class="mapb" id="mapb"></div>
 </div>
 <div class="pickv" id="pickv"><div class="pick" id="pick" role="dialog" aria-label="무엇을 볼까요">
+  <h3>시장 한눈에</h3>
   <button type="button" id="pickMap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.500l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.500M15 6.500V20"/></svg><span><b>시장 지도</b> <small>(트레이딩뷰)</small></span></button>
   <button type="button" id="pickCake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18v-3.600H3zM4.500 17.400v-3.600h15v3.600M6 13.800v-3.600h12v3.600M7.500 10.200V6.600h9v3.600M9 6.600V3h6v3.600"/></svg><span><b>AI 5단 케이크</b> <small>(feat. 젠슨 황)</small></span></button>
-  <button type="button" id="pickRet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4v16h17M7 15l4-4.5 3 2.500 5.500-7M15.500 6h4v4"/></svg><span><b>지수 수익률</b> <small>(최대 30년)</small></span></button>
+  <h3>수익률</h3>
+  <button type="button" data-view="returns.html" data-name="지수 수익률"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4v16h17M7 15l4-4.5 3 2.500 5.500-7M15.500 6h4v4"/></svg><span><b>지수 수익률</b> <small>(최대 30년)</small></span></button>
+  <button type="button" data-view="returns.html?set=asset" data-name="자산별 수익률"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9zM15.5 3.2a9 9 0 0 1 5.3 5.3h-5.3z"/></svg><span><b>자산별 수익률</b> <small>(주식·금·채권·비트코인)</small></span></button>
+  <button type="button" data-view="lab.html?v=sector" data-name="업종별 순위표"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-7h5v7M9.5 20V5h5v15M15 20v-10h5v10M3 20h18"/></svg><span><b>업종별 순위표</b> <small>(해마다 1등은)</small></span></button>
+  <h3>하락과 버티기</h3>
+  <button type="button" data-view="lab.html?v=crash" data-name="역대 하락장 비교"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4v16h17M7 7l4 6 2.5-2.5L19 16M15.5 16H19v-3.5"/></svg><span><b>역대 하락장 비교</b> <small>(닷컴부터 지금까지)</small></span></button>
+  <button type="button" data-view="lab.html?v=hold" data-name="오래 들고 있으면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3v3.5c0 2.5 4 4 4 5.5s-4 3-4 5.5V21M16 3v3.5c0 2.5-4 4-4 5.5s4 3 4 5.5V21"/></svg><span><b>오래 들고 있으면</b> <small>(플러스일 확률)</small></span></button>
+  <button type="button" data-view="lab.html?v=miss" data-name="최고의 며칠을 놓치면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8 3.5v4M16 3.5v4M10 13.5l4 4M14 13.5l-4 4"/></svg><span><b>최고의 며칠을 놓치면</b></span></button>
+  <button type="button" data-view="lab.html?v=lev" data-name="레버리지 성적"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-4h4v4zM10 20v-9h4v9zM16 20V4h4v16z"/></svg><span><b>레버리지 성적</b> <small>(1배·2배·3배)</small></span></button>
+  <h3>계산해 보기</h3>
+  <button type="button" data-view="lab.html?v=dca" data-name="적립식 계산기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6zM9 6.5h6v3H9zM9 13h.01M12 13h.01M15 13h.01M9 17h.01M12 17h.01M15 17h.01"/></svg><span><b>적립식 계산기</b> <small>(매달 넣으면)</small></span></button>
 </div></div>
 <div class="mapov retov" id="retov" role="dialog" aria-label="지수 수익률">
-  <div class="maph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4v16h17M7 15l4-4.5 3 2.500 5.500-7M15.500 6h4v4"/></svg><b>지수 수익률</b><span></span><button id="retClose" type="button">닫기</button></div>
+  <div class="maph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4v16h17M7 15l4-4.5 3 2.500 5.500-7M15.500 6h4v4"/></svg><b id="retTitle">지수 수익률</b><span></span><button id="retClose" type="button">닫기</button></div>
   <div class="cakeb" id="retb"></div>
 </div>
 <div class="mapov cakeov" id="cakeov" role="dialog" aria-label="AI 5단 케이크">
@@ -2379,7 +2392,7 @@ function closeMap(){ rawCloseMap(); leaveOv("map"); }
 function openPick(){
   var r=document.getElementById("viewBtn").getBoundingClientRect(), p=document.getElementById("pick");
   p.style.top=(r.bottom+6)+"px"; p.style.right=Math.max(12,document.documentElement.clientWidth-r.right-40)+"px";
-  pushOv("pick"); document.getElementById("pickv").classList.add("on");
+  pushOv("pick"); document.getElementById("pickv").classList.add("on"); p.scrollTop=0;
 }
 function rawClosePick(){ document.getElementById("pickv").classList.remove("on"); }
 function closePick(){ rawClosePick(); leaveOv("pick"); }
@@ -2394,11 +2407,14 @@ function openCake(){
 }
 function rawCloseCake(){ document.getElementById("cakeov").classList.remove("on"); document.getElementById("cakeb").innerHTML=""; }
 function closeCake(){ rawCloseCake(); leaveOv("cake"); }
-/* 지수 수익률: 열 때마다 새로 만들고, 앱의 밝게/어둡게를 따라가요 */
-function openRet(){
+/* 수익률·하락장 자료(returns.html, lab.html): 열 때마다 새로 만들고, 앱의 밝게/어둡게를 따라가요 */
+function openRet(btn){
+  var name=btn.getAttribute("data-name"), head=document.querySelector("#retov .maph");
+  document.getElementById("retTitle").textContent=name; document.getElementById("retov").setAttribute("aria-label",name);
+  head.replaceChild(btn.querySelector("svg").cloneNode(true),head.querySelector("svg"));
   pushOv("ret");
   var ov=document.getElementById("retov"); ov.classList.toggle("dark",isDarkNow());
-  var f=document.createElement("iframe"); f.title="지수 수익률"; f.src="returns.html";
+  var f=document.createElement("iframe"); f.title=name; f.src=btn.getAttribute("data-view");
   var box=document.getElementById("retb"); box.innerHTML=""; box.appendChild(f);
   ov.classList.add("on");
 }
@@ -2783,7 +2799,7 @@ function init(){
   document.getElementById("pickMap").onclick=function(){ choose("map",openMap); };
   document.getElementById("pickCake").onclick=function(){ choose("cake",openCake); };
   document.getElementById("cakeClose").onclick=closeCake;
-  document.getElementById("pickRet").onclick=function(){ choose("ret",openRet); };
+  document.getElementById("pick").addEventListener("click",function(e){ var b=e.target.closest("[data-view]"); if(b) choose("ret",function(){ openRet(b); }); });
   document.getElementById("retClose").onclick=closeRet;
   document.getElementById("mapClose").onclick=closeMap;
   document.getElementById("mapt").addEventListener("click",function(e){
