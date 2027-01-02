@@ -12,14 +12,7 @@ p{margin:8px 2px;font-size:12.5px;color:var(--mut)}
 #msg button{display:block;margin:12px auto 0;height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px inherit;font-family:inherit}
 [hidden]{display:none!important}
 h2{font-size:15px;margin:20px 2px 8px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cd{background:var(--card);border-radius:16px;padding:11px 12px}
-.cd h3{margin:0;font-size:14px;display:flex;align-items:center;gap:7px}
 .key{width:10px;height:10px;border-radius:3px;flex:none}
-.cd small{display:block;color:var(--mut);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cd strong{display:block;font-size:25px;font-weight:800;letter-spacing:-.04em;margin-top:4px;line-height:1.2}
-.cd dl{margin:4px 0 0;display:grid;grid-template-columns:1fr auto;font-size:12.5px}
-.cd dt{color:var(--mut)}.cd dd{margin:0;text-align:right;font-weight:700}
 .box{background:var(--card);border-radius:16px;padding:10px 8px 6px}
 #read{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12.5px;min-height:40px;align-content:flex-start;padding:0 4px}
 #read b{width:100%}
@@ -60,7 +53,6 @@ td i{font-style:normal;color:var(--mut)}
 .wide td small{display:block;font-size:11px;color:var(--mut)}
 .wide td:first-child,.wide th:first-child{position:sticky;left:-12px;min-width:30px;padding-left:12px;background:var(--bg);border-radius:0;z-index:2;cursor:default}
 .wide td.on{outline:2.5px solid var(--ink);outline-offset:-2.5px;font-weight:800}
-.wide.pick td:not(.on):not(:first-child){opacity:.62}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .chips button{height:36px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-family:inherit;font-size:13px;font-weight:600}
 .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -71,3 +63,10 @@ td i{font-style:normal;color:var(--mut)}
 .form input:not([type=range]){flex:1 1 0;width:0;min-width:0;height:42px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:600 16px inherit;font-family:inherit}
 .form button{height:42px;padding:0 14px;border:0;border-radius:11px;background:var(--soft);color:var(--ink);font-family:inherit;font-weight:700;font-size:14px}
 .err{color:rgb(var(--dn));font-weight:600}
+.sumt td{background:var(--card);border-radius:0;padding:9px 2px;font-weight:700;font-size:14.5px}
+.sumt{border-spacing:0 2px}
+.sumt th:first-child,.sumt td:first-child{width:37%;text-align:left;padding-left:12px}
+.sumt td:first-child{color:var(--ink);background:var(--card);font-size:14.5px;border-radius:12px 0 0 12px}
+.sumt td:last-child{border-radius:0 12px 12px 0}
+.sumt td .key{display:inline-block;margin-right:7px}
+.sumt td small{display:block;font-size:11.5px;font-weight:400;color:var(--mut);padding-left:17px}

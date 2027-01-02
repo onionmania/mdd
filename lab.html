@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>투자 자료</title>
-<link rel="stylesheet" href="lab.css?1"></head><body><main>
+<link rel="stylesheet" href="lab.css?2"></head><body><main>
 <div class="seg" id="a" role="group" aria-label="대상" hidden></div>
 <div class="seg" id="b" role="group" aria-label="기간" hidden></div>
 <div id="top"></div>
@@ -93,7 +93,7 @@ function miss(){
     <p>‘전날 위치’는 오르기 바로 전날, 그때까지의 고점에서 얼마나 내려와 있었는지예요. 배당을 다시 투자한 달러 기준이고 환율·세금·수수료는 뺐어요.</p>${tail}`;
   });
   on("a",[["SPY","S&P 500 (SPY)"],["QQQ","나스닥 100 (QQQ)"]],sym,v=>{sym=v;go()});
-  on("b",[30,20,10].map(y=>[y,y+"년"]),n,v=>{n=+v;go()}); go();
+  on("b",[10,20,30].map(y=>[y,y+"년"]),n,v=>{n=+v;go()}); go();
 }
 
 /* ④ 적립식 계산기 */
@@ -162,10 +162,9 @@ function sector(){
       const ys=[]; for(let y=Y1;y>Y1-n&&y>=1999;y--) ys.push(y);
       const C=ys.map(y=>S.map((s,i)=>({t:s[0],n:s[1],r:Y[i][y]})).filter(x=>x.r!=null).sort((a,b)=>b.r-a.r)), H=Math.max(...C.map(c=>c.length));
       const sx=S.findIndex(s=>s[0]===pick), have=ys.filter(y=>Y[sx][y]!=null), rk=C.map(c=>[c.findIndex(x=>x.t===pick),c.length]).filter(x=>x[0]>=0), g=have.reduce((p,y)=>p*(1+Y[sx][y]),1), beat=have.filter(y=>Y[sx][y]>Y[0][y]).length;
-      V.innerHTML=`<div class="chips" role="group" aria-label="따라갈 업종">${S.map(s=>`<button type="button" data-t="${s[0]}" aria-pressed="${s[0]===pick}">${s[1]}</button>`).join("")}</div>
-      <div class="now"><strong>${S[sx][1]} <small>(${pick})</small></strong><br>${have.length}년 동안 1년 평균 <b>${pct(Math.pow(g,1/have.length)-1)}</b>${pick==="SPY"?". S&P 500 전체를 담은 값이라 기준선으로 보세요.":`<br>1등 ${rk.filter(x=>x[0]===0).length}번, 꼴찌 ${rk.filter(x=>x[0]===x[1]-1).length}번, 시장 평균을 이긴 해 ${beat}번`}</div>
-      <div class="wide pick"><table><thead><tr><th scope="col" style="white-space:nowrap">등수</th>${ys.map(y=>`<th scope="col">${y}</th>`).join("")}</tr></thead><tbody>${Array.from({length:H},(_,i)=>`<tr><td>${i+1}</td>${C.map(c=>{const x=c[i]; return x?`<td data-t="${x.t}" class="${x.t===pick?"on":""}" style="background:rgba(var(--${x.r<0?"dn":"up"}),${(.1+Math.min(Math.abs(x.r),.5)*.9).toFixed(2)})">${x.n}<small>${pct(x.r,0)}</small></td>`:"<td style=\"background:none\"></td>"}).join("")}</tr>`).join("")}</tbody></table></div>
-      <p>위가 그해 1등이에요. 표를 옆으로 밀면 지난 해가 나오고, 칸이나 위의 업종을 누르면 그 업종만 따라가요.</p>
+      V.innerHTML=`<div class="now"><strong>${S[sx][1]} <small>(${pick})</small></strong><br>${have.length}년 동안 1년 평균 <b>${pct(Math.pow(g,1/have.length)-1)}</b>${pick==="SPY"?". S&P 500 전체를 담은 값이라 기준선으로 보세요.":`<br>1등 ${rk.filter(x=>x[0]===0).length}번, 꼴찌 ${rk.filter(x=>x[0]===x[1]-1).length}번, 시장 평균을 이긴 해 ${beat}번`}</div>
+      <div class="wide"><table><thead><tr><th scope="col" style="white-space:nowrap">등수</th>${ys.map(y=>`<th scope="col">${y}</th>`).join("")}</tr></thead><tbody>${Array.from({length:H},(_,i)=>`<tr><td>${i+1}</td>${C.map(c=>{const x=c[i]; return x?`<td data-t="${x.t}" class="${x.t===pick?"on":""}" style="background:rgba(var(--${x.r<0?"dn":"up"}),${(.1+Math.min(Math.abs(x.r),.5)*.9).toFixed(2)})">${x.n}<small>${pct(x.r,0)}</small></td>`:"<td style=\"background:none\"></td>"}).join("")}</tr>`).join("")}</tbody></table></div>
+      <p>위가 그해 1등이에요. 표를 옆으로 밀면 지난 해가 나오고, 업종 칸을 누르면 해마다 어디에 있었는지 테두리로 보여줘요.</p>
       <p>미국 업종 ETF(기술 XLK, 금융 XLF 등)에 배당을 다시 투자한 달러 기준이에요. 부동산(XLRE)은 2016년, 통신(XLC)은 2019년부터 있어요. 통신이 생기기 전 구글·메타는 기술에 들어 있었어요.</p>${tail}`;
       const w=V.querySelector(".wide"); V.onclick=e=>{const b=e.target.closest("[data-t]"); if(b){ const x=V.querySelector(".wide").scrollLeft; pick=b.dataset.t; draw(); V.querySelector(".wide").scrollLeft=x }};
     }; re=draw; draw();

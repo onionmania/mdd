@@ -2,20 +2,21 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>지수 수익률</title>
-<link rel="stylesheet" href="lab.css?1"></head><body><main>
+<link rel="stylesheet" href="lab.css?2"></head><body><main>
 <div class="seg" id="seg" role="group" aria-label="기간"></div>
 <div class="seg" id="ccy" role="group" aria-label="통화"></div>
 <div id="msg" role="status">기록을 불러오는 중이에요…</div>
 <div id="view" hidden>
 <p id="span"></p>
-<div class="cards" id="cards"></div>
-<h2>처음 넣은 돈이 몇 배가 됐을까</h2>
-<div class="box"><div id="read"></div><svg id="ch" viewBox="0 0 340 230" role="img" aria-label="누적 성장 그래프. 같은 값은 아래 표에서도 볼 수 있어요."></svg></div>
-<p>세로축은 로그 눈금이에요. 눈금 한 칸이 같은 ‘배수’를 뜻해요. 그래프를 누르면 그해 값이 위에 나와요.</p>
 <h2>해마다 수익률</h2>
 <table id="tb"></table>
-<p id="n1"></p>
 <p id="n2"></p>
+<h2>기간 전체 성적</h2>
+<table class="sumt" id="sum"></table>
+<h2>처음 넣은 돈이 몇 배가 됐을까</h2>
+<div class="box"><div id="read"></div><svg id="ch" viewBox="0 0 340 230" role="img" aria-label="누적 성장 그래프. 마지막 값은 위 표에서도 볼 수 있어요."></svg></div>
+<p>세로축은 로그 눈금이에요. 눈금 한 칸이 같은 ‘배수’를 뜻해요. 그래프를 누르면 그해 값이 위에 나와요.</p>
+<p id="n1"></p>
 <p>과거 수익률이 앞으로도 이어진다는 뜻은 아니에요. 출처: 야후 파이낸스.</p>
 </div>
 </main>
@@ -27,7 +28,7 @@ const S=ASSET?[{t:"SPY",n:"미국 주식"},{t:"GLD",n:"금"},{t:"TLT",n:"미국 
   :[{t:"SPY",n:"S&P 500"},{t:"QQQ",n:"나스닥 100",ix:"^NDX"},{t:"SOXX",n:"반도체",ix:"^SOX"},{t:"SCHD",n:"미국 배당주"}];
 S.forEach(s=>s.s=s.s||s.t);
 const END=new Date().getFullYear()-1, FIRST=END-29;   // 끝난 해까지만
-const RANGES=ASSET?[20,15,10,5]:[30,20,15,10]; let N=RANGES[0], WON=false;
+const RANGES=ASSET?[5,10,15,20]:[10,15,20,30]; let N=RANGES[3], WON=false;
 // ETF 기록을 쓰고, 상장 전 달만 지수의 월간 등락으로 이어 붙여요
 function build(etf,ix,fx){
   const v={}, fill={}; let cur=null;
@@ -55,8 +56,8 @@ const calc=()=>{D=RAW.map(r=>build(r.etf,r.ix,WON?r.fx:null))};
 function draw(){
   const st=D.map(stats);
   $("span").textContent=`${END-N+1}년 1월부터 ${END}년 12월까지 ${N}년`;
-  $("cards").innerHTML=S.map((s,i)=>{const x=st[i];
-    return `<div class="cd"><h3><span class="key" style="background:${col(i)}"></span>${s.s}</h3><small>${s.n}${x&&x.k<N?` · ${x.from}년부터 ${x.k}년`:""}${x&&x.filled?" *":""}</small>${x?`<strong>${pct(x.cagr)}</strong><small>1년 평균 (복리)</small><dl><dt>누적</dt><dd>${times(x.g)}배</dd><dt>최대 하락</dt><dd>${pct(x.mdd,0)}</dd></dl>`:"<strong>—</strong>"}</div>`}).join("");
+  $("sum").innerHTML=`<thead><tr><th scope="col">종목</th><th scope="col">1년 평균</th><th scope="col">누적</th><th scope="col">최대 하락</th></tr></thead><tbody>${S.map((s,i)=>{const x=st[i];
+    return `<tr><td><span class="key" style="background:${col(i)}"></span><b>${s.s}</b><small>${s.n}</small>${x&&x.k<N?`<small>${x.from}년부터 ${x.k}년</small>`:""}</td>${x?`<td>${pct(x.cagr)}</td><td>${times(x.g)}배</td><td>${pct(x.mdd,0)}</td>`:`<td class="na" colspan="3">기록 없음</td>`}</tr>`}).join("")}</tbody>`;
 
   const W=340,H=230,L=34,R=40,T=8,B=20, x0=END-N;
   const all=st.flatMap(s=>s?s.line.map(p=>p[1]):[1]), lo=Math.min(...all,1)*.9, hi=Math.max(...all)*1.12;
